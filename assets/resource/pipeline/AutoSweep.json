@@ -53,14 +53,16 @@
         ]
     },
     "AutoSweepManager": {
-        "desc": "扫荡管理器（custom 控制扫荡循环）",
+        "desc": "扫荡管理器（custom 控制扫荡循环；刷取方式/次数/倍率经 attach 传入）",
+        "attach": {
+            "sweep_mode": "exhaust",
+            "sweep_count": 0,
+            "batch_size": "auto"
+        },
         "action": {
             "type": "Custom",
             "param": {
-                "custom_action": "AutoSweepManager",
-                "custom_action_param": {
-                    "batch_size": "auto"
-                }
+                "custom_action": "AutoSweepManager"
             }
         },
         "next": [

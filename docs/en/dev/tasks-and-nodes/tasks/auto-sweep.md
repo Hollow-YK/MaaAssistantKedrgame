@@ -18,14 +18,19 @@ Entry node: `AutoSweepMain`
 
 ## Feature Overview
 
-自动刷本 (Auto Sweep) navigates from the main screen to 出击 (Combat), selects a stage, then enters the stage details screen to sweep quickly using the in-game **自动战斗** (Auto Battle) feature. It supports two modes — drain-all-stamina (auto multiplier) and a fixed count (1–6) — and loops until stamina is depleted or the specified count is reached.
+自动刷本 (Auto Sweep) navigates from the main screen to 出击 (Combat), selects a stage, then enters the stage details screen to sweep quickly using the in-game **自动战斗** (Auto Battle) feature. **刷取方式** (“Sweep Mode”) has two options:
+
+- **用尽体力** (“Drain Stamina”): sweep repeatedly until stamina is insufficient for the selected stage (default, same as the previous behavior).
+- **指定次数** (“Fixed Count”): stop after sweeping the stage the number of times given by **刷取次数** (“Sweep Count”); if stamina runs out early, keep the sweeps already done and finish.
+
+**自动战斗倍率** (“Auto Battle Multiplier”) controls the in-game **single-run** sweep count (`自动` = maximum, decreased automatically when stamina is insufficient; `1`–`6` = fixed).
 
 Currently supported modes:
 
 - `MaterialQuests` (资源收集 / Resource Collection): four areas, 特别军费行动 (Special Military Funding Operation), 作战体能训练 (Combat Fitness Training), 兵种能力评级 (Unit Capability Rating), and 载具对抗演练 (Vehicle Combat Drill), have been adapted.
 - `SkillMaterial` (技能演练 / Skill Training): no specific stages have been adapted yet.
 
-Core logic is handled by `AutoSweepManager` (a custom action): from entering the stage details screen, it manages unlock checks, enabling Auto Battle, setting the sweep count, stamina checks, and the loop control until the task completes.
+Core logic is handled by `AutoSweepManager` (a custom action): from entering the stage details screen, it manages unlock checks, enabling Auto Battle, setting the sweep count, stamina checks, and the loop control until stamina is depleted or the specified count is reached.
 
 ## Main Nodes
 
@@ -44,17 +49,18 @@ Core logic is handled by `AutoSweepManager` (a custom action): from entering the
 File: `agent/custom/action/sweep.py`
 
 - `AutoSweepManager`: the sweep manager. It takes over flow control once the stage details screen is entered:
+  - Parameters are passed through the node's `attach` (`sweep_mode` sweep mode, `sweep_count` sweep count, `batch_size` single-run sweep count); `pipeline_override` merges `attach` by top-level key, so multiple options stack up.
   - Waits for the stage details screen to finish loading (recognizes the sweep switch).
   - Checks whether Auto Battle is unlocked (`AutoSweep_Check_unlock`); notifies failure if locked.
   - Enables the Auto Battle switch (OCR recognizes “打开/关闭”; clicks when “打开” is found).
-  - Sets the single-run count: in auto mode, sets to max then decreases by stamina; for a fixed count, normalizes from max/min then adjusts.
-  - Checks stamina (`AutoSweep_Check_Stamina`, red-pixel counting) and decreases the count to retry when insufficient.
-  - Clicks to start the sweep, enters the pipeline settlement flow, then returns to the switch check for the next round.
+  - Sets this round's count: the single-run count comes from **自动战斗倍率** (`auto` = maximum), and in fixed-count mode it is capped by the remaining count.
+  - Checks stamina (`AutoSweep_Check_Stamina`, red-pixel counting) and decreases the count to retry when insufficient (in `auto` multiplier and fixed-count modes; drain-stamina with a fixed multiplier ends immediately).
+  - Clicks to start the sweep, enters the pipeline settlement flow, then returns to the switch check for the next round; fixed-count mode stops once the total is reached.
 
 ### Sweep and Settlement Flow
 
 - `AutoSweep_Click_Start`: recognizes and clicks the “开始扫荡” (Start Sweep) button (`UI/Combat/StageDetails/Sweep_Start.png`).
-- `AutoSweep_Check_Stamina2`: fallback stamina check (recognizes the insufficient-stamina dialog `no_stamina.png`). If the dialog is found, it is closed and handled per mode (auto mode decreases the count and retries; fixed count ends immediately).
+- `AutoSweep_Check_Stamina2`: fallback stamina check (recognizes the insufficient-stamina dialog `no_stamina.png`). If the dialog is found, it is closed and handled per mode (`auto` multiplier and fixed-count modes decrease the count and retry; drain-stamina with a fixed multiplier ends immediately).
 - `AutoSweep_Click_Start2`: recognizes and clicks the formation screen's “开始战斗” (Start Battle) button (`UI/Combat/Start2.png`, green screen).
   - `next` contains:
     - `[JumpBack]AutoSweep_Click_Stage_finish`: waits for and clicks the settlement screen (`battle_victory.png`), looping until it disappears.
@@ -72,10 +78,13 @@ File: `assets/resource/tasks/AutoSweep.json`
 - `AutoSweep_Category`: mode selection (资源收集 / 技能演练).
 - `AutoSweep_Field_MaterialQuests`: resource-collection area selection (特别军费行动 / 作战体能训练 / 兵种能力评级 / 载具对抗演练).
 - `AutoSweep_Stage_MaterialQuests_N`: specific stage selection for each area.
-- `AutoSweep_BatchSize`: Auto Battle multiplier (`auto` drain stamina / `1`–`6` fixed count), injected into `AutoSweepManager`’s `custom_action_param.batch_size` via `pipeline_override`.
+- `AutoSweep_SweepMode`: sweep mode (`用尽体力` drain stamina / `指定次数` fixed count), injected into `AutoSweepManager.attach.sweep_mode` (`exhaust` / `count`) via `pipeline_override`. Selecting “指定次数” exposes `AutoSweep_SweepCount`.
+- `AutoSweep_SweepCount`: sweep-count input (positive integer, `pipeline_type: int`, `verify: ^[1-9]\d*$`), injected into `AutoSweepManager.attach.sweep_count`; only shown in fixed-count mode.
+- `AutoSweep_BatchSize`: Auto Battle multiplier (`auto` = maximum / `1`–`6` = fixed), injected into `AutoSweepManager.attach.batch_size`.
 
 ## Key Design Points
 
+- **Parameters via `attach`**: `AutoSweepManager`'s parameters live in the node's `attach`; `pipeline_override` merges `attach` by top-level key, so the “sweep mode”, “sweep count”, and “Auto Battle multiplier” options can each write one key without being overwritten wholesale the way `custom_action_param` is. `custom_action_param` remains as a compatibility fallback, and `attach` wins when both are present.
 - **Custom / pipeline division of labor**: `AutoSweepManager` handles loop control, count calculation, and stamina determination — logic that is hard to express in pipeline. Concrete UI recognition and clicks are done through pipeline nodes, which the custom calls via `context.run_task` / `context.run_recognition`.
 - **Operation interval**: at least 0.5s between every recognition/click operation, to avoid UI not being ready when operations run too fast.
 - **Settlement tolerance**: both the settlement screen and the item-acquisition dialog are clicked repeatedly via `[JumpBack]` until they disappear, preventing getting stuck on the settlement screen due to game lag.
