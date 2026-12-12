@@ -6,6 +6,7 @@
             "entry": "AutoSweepMain",
             "description": "$task.AutoSweep.desc",
             "option": [
+                "AutoSweep_SweepMode",
                 "AutoSweep_Category",
                 "AutoSweep_BatchSize"
             ],
@@ -18,6 +19,61 @@
         }
     ],
     "option": {
+        "AutoSweep_SweepMode": {
+            "label": "$option.AutoSweep_SweepMode.label",
+            "description": "$option.AutoSweep_SweepMode.description",
+            "type": "select",
+            "default_case": "Exhaust",
+            "cases": [
+                {
+                    "name": "Exhaust",
+                    "label": "$option.AutoSweep_SweepMode_Exhaust.label",
+                    "pipeline_override": {
+                        "AutoSweepManager": {
+                            "attach": {
+                                "sweep_mode": "exhaust"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Count",
+                    "label": "$option.AutoSweep_SweepMode_Count.label",
+                    "pipeline_override": {
+                        "AutoSweepManager": {
+                            "attach": {
+                                "sweep_mode": "count"
+                            }
+                        }
+                    },
+                    "option": [
+                        "AutoSweep_SweepCount"
+                    ]
+                }
+            ]
+        },
+        "AutoSweep_SweepCount": {
+            "label": "$option.AutoSweep_SweepCount.label",
+            "description": "$option.AutoSweep_SweepCount.description",
+            "type": "input",
+            "inputs": [
+                {
+                    "name": "SweepCount",
+                    "label": "$option.AutoSweep_SweepCount_input.label",
+                    "default": "1",
+                    "pipeline_type": "int",
+                    "verify": "^[1-9]\\d*$",
+                    "pattern_msg": "$option.AutoSweep_SweepCount_input.pattern_msg"
+                }
+            ],
+            "pipeline_override": {
+                "AutoSweepManager": {
+                    "attach": {
+                        "sweep_count": "{SweepCount}"
+                    }
+                }
+            }
+        },
         "AutoSweep_Category": {
             "label": "$option.AutoSweep_Category.label",
             "description": "$option.AutoSweep_Category.description",
@@ -53,7 +109,7 @@
                     "label": "$text.MAK.Auto",
                     "pipeline_override": {
                         "AutoSweepManager": {
-                            "custom_action_param": {
+                            "attach": {
                                 "batch_size": "auto"
                             }
                         }
@@ -64,7 +120,7 @@
                     "label": "1",
                     "pipeline_override": {
                         "AutoSweepManager": {
-                            "custom_action_param": {
+                            "attach": {
                                 "batch_size": 1
                             }
                         }
@@ -75,7 +131,7 @@
                     "label": "2",
                     "pipeline_override": {
                         "AutoSweepManager": {
-                            "custom_action_param": {
+                            "attach": {
                                 "batch_size": 2
                             }
                         }
@@ -86,7 +142,7 @@
                     "label": "3",
                     "pipeline_override": {
                         "AutoSweepManager": {
-                            "custom_action_param": {
+                            "attach": {
                                 "batch_size": 3
                             }
                         }
@@ -97,7 +153,7 @@
                     "label": "4",
                     "pipeline_override": {
                         "AutoSweepManager": {
-                            "custom_action_param": {
+                            "attach": {
                                 "batch_size": 4
                             }
                         }
@@ -108,7 +164,7 @@
                     "label": "5",
                     "pipeline_override": {
                         "AutoSweepManager": {
-                            "custom_action_param": {
+                            "attach": {
                                 "batch_size": 5
                             }
                         }
@@ -119,7 +175,7 @@
                     "label": "6",
                     "pipeline_override": {
                         "AutoSweepManager": {
-                            "custom_action_param": {
+                            "attach": {
                                 "batch_size": 6
                             }
                         }
@@ -131,7 +187,7 @@
             "label": "$option.AutoSweep_Field.label",
             "description": "$option.AutoSweep_Field.description",
             "type": "select",
-            "default_case": "MaterialQuests_2",
+            "default_case": "MaterialQuests_4",
             "cases": [
                 {
                     "name": "MaterialQuests_1",
@@ -215,7 +271,63 @@
             "label": "$option.AutoSweep_Field.label",
             "description": "$option.AutoSweep_Field.description",
             "type": "select",
-            "cases": []
+            "default_case": "SkillMaterial_1",
+            "cases": [
+                {
+                    "name": "SkillMaterial_1",
+                    "label": "$text.combat.SkillMaterial_1",
+                    "pipeline_override": {
+                        "AutoSweep_Do:JumpToField": {
+                            "custom_action_param": {
+                                "target": "Combat_SkillMaterial_1"
+                            }
+                        },
+                        "AutoSweepStage": {
+                            "all_of": [
+                                "UI_Combat_SkillMaterial_Field_1"
+                            ],
+                            "next": [
+                                "AutoSweep_Stage_SkillMaterial"
+                            ]
+                        },
+                        "AutoSweep_Stage_SkillMaterial": {
+                            "all_of": [
+                                "UI_Combat_SkillMaterial_1_Stage_1"
+                            ]
+                        }
+                    },
+                    "option": [
+                        "AutoSweep_Stage_SkillMaterial_1"
+                    ]
+                },
+                {
+                    "name": "SkillMaterial_2",
+                    "label": "$text.combat.SkillMaterial_2",
+                    "pipeline_override": {
+                        "AutoSweep_Do:JumpToField": {
+                            "custom_action_param": {
+                                "target": "Combat_SkillMaterial_2"
+                            }
+                        },
+                        "AutoSweepStage": {
+                            "all_of": [
+                                "UI_Combat_SkillMaterial_Field_2"
+                            ],
+                            "next": [
+                                "AutoSweep_Stage_SkillMaterial"
+                            ]
+                        },
+                        "AutoSweep_Stage_SkillMaterial": {
+                            "all_of": [
+                                "UI_Combat_SkillMaterial_2_Stage_1"
+                            ]
+                        }
+                    },
+                    "option": [
+                        "AutoSweep_Stage_SkillMaterial_2"
+                    ]
+                }
+            ]
         },
         "AutoSweep_Stage_MaterialQuests_1": {
             "label": "$option.AutoSweep_Stage.label",
@@ -388,7 +500,7 @@
             "label": "$option.AutoSweep_Stage.label",
             "description": "$option.AutoSweep_Stage.description",
             "type": "select",
-            "default_case": "4-1",
+            "default_case": "4-5",
             "cases": [
                 {
                     "name": "4-1",
@@ -442,6 +554,82 @@
                                 "field": "MaterialQuests_4",
                                 "stage": "4-5"
                             }
+                        }
+                    }
+                }
+            ]
+        },
+        "AutoSweep_Stage_SkillMaterial_1": {
+            "label": "$option.AutoSweep_Stage.label",
+            "description": "$option.AutoSweep_Stage.description",
+            "type": "select",
+            "default_case": "1-1",
+            "cases": [
+                {
+                    "name": "1-1",
+                    "pipeline_override": {
+                        "AutoSweep_Stage_SkillMaterial": {
+                            "all_of": [
+                                "UI_Combat_SkillMaterial_1_Stage_1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "1-2",
+                    "pipeline_override": {
+                        "AutoSweep_Stage_SkillMaterial": {
+                            "all_of": [
+                                "UI_Combat_SkillMaterial_1_Stage_2"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "1-3",
+                    "pipeline_override": {
+                        "AutoSweep_Stage_SkillMaterial": {
+                            "all_of": [
+                                "UI_Combat_SkillMaterial_1_Stage_3"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "AutoSweep_Stage_SkillMaterial_2": {
+            "label": "$option.AutoSweep_Stage.label",
+            "description": "$option.AutoSweep_Stage.description",
+            "type": "select",
+            "default_case": "2-1",
+            "cases": [
+                {
+                    "name": "2-1",
+                    "pipeline_override": {
+                        "AutoSweep_Stage_SkillMaterial": {
+                            "all_of": [
+                                "UI_Combat_SkillMaterial_2_Stage_1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "2-2",
+                    "pipeline_override": {
+                        "AutoSweep_Stage_SkillMaterial": {
+                            "all_of": [
+                                "UI_Combat_SkillMaterial_2_Stage_2"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "2-3",
+                    "pipeline_override": {
+                        "AutoSweep_Stage_SkillMaterial": {
+                            "all_of": [
+                                "UI_Combat_SkillMaterial_2_Stage_3"
+                            ]
                         }
                     }
                 }

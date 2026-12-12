@@ -66,6 +66,20 @@
             "[JumpBack]AnySceneEnter_Combat_MaterialQuests"
         ]
     },
+    "AnySceneEnter_Combat_SkillMaterial_1": {
+        "desc": "任意场景进入出击-技能演练-基础技能演练页面",
+        "next": [
+            "SceneDo_Click_Combat_SkillMaterial_1",
+            "[JumpBack]AnySceneEnter_Combat_SkillMaterial"
+        ]
+    },
+    "AnySceneEnter_Combat_SkillMaterial_2": {
+        "desc": "任意场景进入出击-技能演练-专业技能演练页面",
+        "next": [
+            "SceneDo_Click_Combat_SkillMaterial_2",
+            "[JumpBack]AnySceneEnter_Combat_SkillMaterial"
+        ]
+    },
     // -----
     // region UI动作
     // -----
@@ -148,6 +162,22 @@
         "recognition": "And",
         "all_of": [
             "UI_Combat_MaterialQuests_4"
+        ],
+        "action": "Click"
+    },
+    "SceneDo_Click_Combat_SkillMaterial_1": {
+        "desc": "点击出击-技能演练-基础技能演练",
+        "recognition": "And",
+        "all_of": [
+            "UI_Combat_SkillMaterial_1"
+        ],
+        "action": "Click"
+    },
+    "SceneDo_Click_Combat_SkillMaterial_2": {
+        "desc": "点击出击-技能演练-专业技能演练",
+        "recognition": "And",
+        "all_of": [
+            "UI_Combat_SkillMaterial_2"
         ],
         "action": "Click"
     },
