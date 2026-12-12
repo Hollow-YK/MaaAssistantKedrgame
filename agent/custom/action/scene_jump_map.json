@@ -107,6 +107,16 @@
             "detect": "UI_Combat_MaterialQuests_Field_4",
             "parent": "Combat_Field"
         },
+        "Combat_SkillMaterial_1": {
+            "desc": "出击-技能演练-基础技能演练",
+            "detect": "UI_Combat_SkillMaterial_Field_1",
+            "parent": "Combat_Field"
+        },
+        "Combat_SkillMaterial_2": {
+            "desc": "出击-技能演练-专业技能演练",
+            "detect": "UI_Combat_SkillMaterial_Field_2",
+            "parent": "Combat_Field"
+        },
         // -----
         // MARK: 商店
         // -----
@@ -474,6 +484,38 @@
             "cost": 1,
             "jump": [
                 "SceneDo_Combat_Field_last"
+            ]
+        },
+        {
+            "from": "Combat_SkillMaterial",
+            "to": "Combat_SkillMaterial_1",
+            "cost": 1,
+            "jump": [
+                "SceneDo_Click_Combat_SkillMaterial_1"
+            ]
+        },
+        {
+            "from": "Combat_SkillMaterial",
+            "to": "Combat_SkillMaterial_2",
+            "cost": 1,
+            "jump": [
+                "SceneDo_Click_Combat_SkillMaterial_2"
+            ]
+        },
+        {
+            "from": "Combat_SkillMaterial_1",
+            "to": "Combat_SkillMaterial",
+            "cost": 1,
+            "jump": [
+                "SceneDo_PauseBackButton"
+            ]
+        },
+        {
+            "from": "Combat_SkillMaterial_2",
+            "to": "Combat_SkillMaterial",
+            "cost": 1,
+            "jump": [
+                "SceneDo_PauseBackButton"
             ]
         },
         {

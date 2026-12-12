@@ -1,0 +1,70 @@
+{
+    "UI_Combat_SkillMaterial_1": {
+        "desc": "出击界面-技能演练-基础技能演练",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "基础技能演练"
+                ],
+                "roi": [
+                    350,
+                    515,
+                    220,
+                    65
+                ]
+            }
+        }
+    },
+    "UI_Combat_SkillMaterial_2": {
+        "desc": "出击界面-技能演练-专业技能演练",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "专业技能演练"
+                ],
+                "roi": [
+                    710,
+                    515,
+                    220,
+                    65
+                ]
+            }
+        }
+    },
+    "UI_Combat_SkillMaterial_Field_1": {
+        "desc": "出击界面-技能演练-基础技能演练",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "基础技能演练"
+                ],
+                "roi": [
+                    590,
+                    90,
+                    240,
+                    30
+                ]
+            }
+        }
+    },
+    "UI_Combat_SkillMaterial_Field_2": {
+        "desc": "出击界面-技能演练-专业技能演练",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "专业技能演练"
+                ],
+                "roi": [
+                    590,
+                    90,
+                    240,
+                    30
+                ]
+            }
+        }
+    }
+}
