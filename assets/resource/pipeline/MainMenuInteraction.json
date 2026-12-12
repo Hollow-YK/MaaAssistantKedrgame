@@ -1,0 +1,86 @@
+{
+    "MainMenuInteractionMain": {
+        "desc": "主界面互动-入口：跳转到主界面",
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "SceneJump",
+                "custom_action_param": {
+                    "target": "MainMenu"
+                }
+            }
+        },
+        "next": [
+            "MainMenuInteractionLoop"
+        ]
+    },
+    "MainMenuInteractionLoop": {
+        "desc": "主界面互动-循环节拍：点满五次后收尾",
+        // 纯中转节点，没有动作可做，去掉默认的 200ms 前后延迟以免拉长点击间隔
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            // 还没点满五次：进入分支节点
+            "MainMenuInteractionVerify",
+            // 点满五次（分支节点被 max_hit 跳过）：直接收尾
+            "MainMenuInteractionDone"
+        ]
+    },
+    "MainMenuInteractionVerify": {
+        "desc": "主界面互动-分支：在主界面就点一次，离开主界面就跳回并继续",
+        // 只做分支，无动作；去掉默认的 200ms 前后延迟，避免和循环节点叠加拉长点击间隔
+        "pre_delay": 0,
+        "post_delay": 0,
+        // 用“进入本节点的次数”当作点击轮数：命中一次 = 一轮，点满五次后由循环节点收尾
+        "max_hit": 5,
+        // 跳回次数用尽、点击也识别不到时，5 秒内收尾，避免默认 20 秒空等
+        "timeout": 5000,
+        "next": [
+            // 识别到主界面：点一次
+            "MainMenuInteractionClick",
+            // 识别不到主界面：跳回，跳完由 [JumpBack] 回到本节点继续识别 next（不消耗上面的 max_hit）
+            "[JumpBack]MainMenuInteractionBack"
+        ]
+    },
+    "MainMenuInteractionClick": {
+        "desc": "主界面互动-确认在主界面后点击屏幕中心区域（200x100，中心为屏幕中心）",
+        "recognition": "And",
+        "all_of": [
+            "Status_In_MainMenu"
+        ],
+        "action": {
+            "type": "Click",
+            "param": {
+                // 中心区域：中心 (640,360)，宽 200、高 100；Click 会在该区域内随机取点
+                "target": [
+                    540,
+                    310,
+                    200,
+                    100
+                ]
+            }
+        },
+        // 按需求让每轮“识别 + 点击”之间间隔 1 秒
+        "post_delay": 1000,
+        "next": [
+            "MainMenuInteractionLoop"
+        ]
+    },
+    "MainMenuInteractionBack": {
+        "desc": "主界面互动-离开主界面时跳回主界面，继续没点完的次数",
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "SceneJump",
+                "custom_action_param": {
+                    "target": "MainMenu"
+                }
+            }
+        },
+        // 兜底：最多尝试跳回五次（正好覆盖“每次点击后都要跳回一次”的极端情况），避免无限循环
+        "max_hit": 5
+    },
+    "MainMenuInteractionDone": {
+        "desc": "主界面互动-完成"
+    }
+}

@@ -68,7 +68,8 @@
         "resource/tasks/PVP.json",
         "resource/tasks/Shop.json",
         "resource/tasks/Friend/SendGift.json",
-        "resource/tasks/Friend/ReturnGift.json"
+        "resource/tasks/Friend/ReturnGift.json",
+        "resource/tasks/MainMenuInteraction.json"
         // "resource/tasks/Activity/1/Award.json",
         // "resource/tasks/Activity/1/AutoSweep.json",
         // "resource/tasks/Activity/1/Shop.json"

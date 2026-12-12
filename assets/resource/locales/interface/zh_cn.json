@@ -108,6 +108,8 @@
     "option.ReturnGift_Day_4.label": "4 天前",
     "option.ReturnGift_Day_5.label": "5 天前",
     "option.ReturnGift_Day_6.label": "6 天前",
+    "task.MainMenuInteraction.label": "主界面互动",
+    "task.MainMenuInteraction.desc": "进入主界面后，在屏幕中心区域点五次<br>用于完成任务“在主界面和战斗员互动5次”",
     // -----
     // MARK: 活动
     // -----
