@@ -56,7 +56,10 @@ When you use **自动刷本** (“Auto Sweep”), MAK will automatically:
 
 ### 技能演练 (Skill Training)
 
-> No specific stages have been adapted yet; support will be added in future versions.
+| Area | Supported Stages |
+|------|------------------|
+| 基础技能演练 (Basic Skill Training) | 1-1、1-2、1-3 |
+| 专业技能演练 (Professional Skill Training) | 2-1、2-2、2-3 |
 
 ---
 

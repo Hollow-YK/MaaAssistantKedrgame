@@ -28,7 +28,7 @@ Entry node: `AutoSweepMain`
 Currently supported modes:
 
 - `MaterialQuests` (资源收集 / Resource Collection): four areas, 特别军费行动 (Special Military Funding Operation), 作战体能训练 (Combat Fitness Training), 兵种能力评级 (Unit Capability Rating), and 载具对抗演练 (Vehicle Combat Drill), have been adapted.
-- `SkillMaterial` (技能演练 / Skill Training): no specific stages have been adapted yet.
+- `SkillMaterial` (技能演练 / Skill Training): 基础技能演练 (Basic Skill Training, stages 1-1 ~ 1-3) and 专业技能演练 (Professional Skill Training, stages 2-1 ~ 2-3) have been adapted. Its stage-selection screen is card-based, so `AutoSweep_Stage_SkillMaterial` clicks the stage node directly instead of using `Stage_Select`.
 
 Core logic is handled by `AutoSweepManager` (a custom action): from entering the stage details screen, it manages unlock checks, enabling Auto Battle, setting the sweep count, stamina checks, and the loop control until stamina is depleted or the specified count is reached.
 
@@ -42,7 +42,8 @@ Core logic is handled by `AutoSweepManager` (a custom action): from entering the
 
 ### Stage Selection Flow
 
-- `AutoSweep_Stage`: the stage-selection node. It calls the `Stage_Select` custom action (`field` is the stage-map name and `stage` is the target stage, both injected by the option), locating and clicking the target stage according to the stage order recorded in `assets/resource/stage/map.json`, then enters `AutoSweepManager`.
+- `AutoSweep_Stage`: the stage-selection node (资源收集 / Resource Collection). It calls the `Stage_Select` custom action (`field` is the stage-map name and `stage` is the target stage, both injected by the option), locating and clicking the target stage screen by screen according to the stage order recorded in `assets/resource/stage/map.json`, then enters `AutoSweepManager`.
+- `AutoSweep_Stage_SkillMaterial`: the stage-selection node (技能演练 / Skill Training). The card-based screen needs no map scan: it recognizes the target stage node with `And` and simply `Click`s it to open the stage details, with `next` set to `AutoSweepManager`; the stage node is injected by options overriding `all_of`, and the Skill Training options override `AutoSweepStage.next` to point at this node.
 
 ### Sweep Management (custom)
 
@@ -78,6 +79,8 @@ File: `assets/resource/tasks/AutoSweep.json`
 - `AutoSweep_Category`: mode selection (资源收集 / 技能演练).
 - `AutoSweep_Field_MaterialQuests`: resource-collection area selection (特别军费行动 / 作战体能训练 / 兵种能力评级 / 载具对抗演练).
 - `AutoSweep_Stage_MaterialQuests_N`: specific stage selection for each area.
+- `AutoSweep_Field_SkillMaterial`: skill-training area selection (基础技能演练 / 专业技能演练). Besides the jump target and area title it also overrides `AutoSweepStage.next` to `AutoSweep_Stage_SkillMaterial`.
+- `AutoSweep_Stage_SkillMaterial_N`: specific stage selection for each skill-training area (1-1 ~ 1-3 / 2-1 ~ 2-3), injecting `AutoSweep_Stage_SkillMaterial.all_of` (the matching `UI_Combat_SkillMaterial_N_Stage_M` node) via `pipeline_override`.
 - `AutoSweep_SweepMode`: sweep mode (`用尽体力` drain stamina / `指定次数` fixed count), injected into `AutoSweepManager.attach.sweep_mode` (`exhaust` / `count`) via `pipeline_override`. Selecting “指定次数” exposes `AutoSweep_SweepCount`.
 - `AutoSweep_SweepCount`: sweep-count input (positive integer, `pipeline_type: int`, `verify: ^[1-9]\d*$`), injected into `AutoSweepManager.attach.sweep_count`; only shown in fixed-count mode.
 - `AutoSweep_BatchSize`: Auto Battle multiplier (`auto` = maximum / `1`–`6` = fixed), injected into `AutoSweepManager.attach.batch_size`.

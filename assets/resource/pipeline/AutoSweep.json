@@ -52,6 +52,17 @@
             "AutoSweepManager"
         ]
     },
+    "AutoSweep_Stage_SkillMaterial": {
+        "desc": "选关：技能演练为卡片式选关，直接点击关卡节点进入详情（节点由任务选项注入）",
+        "recognition": "And",
+        "all_of": [
+            "UI_Combat_SkillMaterial_1_Stage_1"
+        ],
+        "action": "Click",
+        "next": [
+            "AutoSweepManager"
+        ]
+    },
     "AutoSweepManager": {
         "desc": "扫荡管理器（custom 控制扫荡循环；刷取方式/次数/倍率经 attach 传入）",
         "attach": {

@@ -24,7 +24,7 @@ Pipeline 入口文件：`assets/resource/pipeline/AutoSweep.json`
 当前支持的模式：
 
 - `MaterialQuests`（资源收集）：已适配 特别军费行动、作战体能训练、兵种能力评级、载具对抗演练 四个区域。
-- `SkillMaterial`（技能演练）：尚未适配具体关卡。
+- `SkillMaterial`（技能演练）：已适配 基础技能演练（1-1 ~ 1-3）、专业技能演练（2-1 ~ 2-3）。该玩法的选关界面是卡片式，由 `AutoSweep_Stage_SkillMaterial` 直接点击关卡节点进入详情，不走 `Stage_Select`。
 
 核心逻辑由 `AutoSweepManager`（custom action）接管：从进入关卡详情开始，负责解锁检查、开启自动战斗、设置次数、体力检查与循环控制，直到体力耗尽或达到指定次数。
 
@@ -38,7 +38,8 @@ Pipeline 入口文件：`assets/resource/pipeline/AutoSweep.json`
 
 ### 选关流程
 
-- `AutoSweep_Stage`：选关节点。调用 `Stage_Select` custom action（`field` 为选关地图名、`stage` 为目标关卡，均由选项注入），按 `assets/resource/stage/map.json` 记录的关卡顺序定位并点击目标关卡，成功后进入 `AutoSweepManager`。
+- `AutoSweep_Stage`：选关节点（资源收集）。调用 `Stage_Select` custom action（`field` 为选关地图名、`stage` 为目标关卡，均由选项注入），按 `assets/resource/stage/map.json` 记录的关卡顺序逐屏定位并点击目标关卡，成功后进入 `AutoSweepManager`。
+- `AutoSweep_Stage_SkillMaterial`：选关节点（技能演练）。卡片式选关界面无需地图扫描：`And` 识别目标关卡节点后直接 `Click` 进入关卡详情，`next` 为 `AutoSweepManager`；识别的关卡节点由选项覆盖 `all_of` 注入，`AutoSweepStage.next` 在技能演练选项中被覆盖指向本节点。
 
 ### 扫荡管理（custom）
 
@@ -74,6 +75,8 @@ Pipeline 入口文件：`assets/resource/pipeline/AutoSweep.json`
 - `AutoSweep_Category`：模式选择（资源收集 / 技能演练）。
 - `AutoSweep_Field_MaterialQuests`：资源收集区域选择（特别军费行动 / 作战体能训练 / 兵种能力评级 / 载具对抗演练）。
 - `AutoSweep_Stage_MaterialQuests_N`：各区域的具体关卡选择。
+- `AutoSweep_Field_SkillMaterial`：技能演练区域选择（基础技能演练 / 专业技能演练）。除跳转目标与区域标题外，还会把 `AutoSweepStage.next` 覆盖为 `AutoSweep_Stage_SkillMaterial`。
+- `AutoSweep_Stage_SkillMaterial_N`：技能演练各区域的具体关卡选择（1-1 ~ 1-3 / 2-1 ~ 2-3），通过 `pipeline_override` 注入 `AutoSweep_Stage_SkillMaterial.all_of`（对应 `UI_Combat_SkillMaterial_N_Stage_M` 节点）。
 - `AutoSweep_SweepMode`：刷取方式（`用尽体力` / `指定次数`），通过 `pipeline_override` 注入 `AutoSweepManager.attach.sweep_mode`（`exhaust` / `count`）。选择「指定次数」时挂出 `AutoSweep_SweepCount`。
 - `AutoSweep_SweepCount`：刷取次数输入框（正整数，`pipeline_type: int`、`verify: ^[1-9]\d*$`），注入 `AutoSweepManager.attach.sweep_count`；只在指定次数模式下出现。
 - `AutoSweep_BatchSize`：自动战斗倍率（`auto` 最大次数 / `1`-`6` 固定次数），注入 `AutoSweepManager.attach.batch_size`。

@@ -66,5 +66,107 @@
                 ]
             }
         }
+    },
+    "UI_Combat_SkillMaterial_1_Stage_1": {
+        "desc": "出击界面-技能演练-基础技能演练-基础训练1",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "基础训练1"
+                ],
+                "roi": [
+                    130,
+                    380,
+                    120,
+                    30
+                ]
+            }
+        }
+    },
+    "UI_Combat_SkillMaterial_1_Stage_2": {
+        "desc": "出击界面-技能演练-基础技能演练-基础训练2",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "基础训练2"
+                ],
+                "roi": [
+                    440,
+                    380,
+                    120,
+                    30
+                ]
+            }
+        }
+    },
+    "UI_Combat_SkillMaterial_1_Stage_3": {
+        "desc": "出击界面-技能演练-基础技能演练-基础训练3",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "基础训练3"
+                ],
+                "roi": [
+                    750,
+                    380,
+                    120,
+                    30
+                ]
+            }
+        }
+    },
+    "UI_Combat_SkillMaterial_2_Stage_1": {
+        "desc": "出击界面-技能演练-专业技能演练-专业训练1",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "专业训练1"
+                ],
+                "roi": [
+                    130,
+                    380,
+                    120,
+                    30
+                ]
+            }
+        }
+    },
+    "UI_Combat_SkillMaterial_2_Stage_2": {
+        "desc": "出击界面-技能演练-专业技能演练-专业训练2",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "专业训练2"
+                ],
+                "roi": [
+                    440,
+                    380,
+                    120,
+                    30
+                ]
+            }
+        }
+    },
+    "UI_Combat_SkillMaterial_2_Stage_3": {
+        "desc": "出击界面-技能演练-专业技能演练-专业训练3",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "专业训练3"
+                ],
+                "roi": [
+                    750,
+                    380,
+                    120,
+                    30
+                ]
+            }
+        }
     }
 }
