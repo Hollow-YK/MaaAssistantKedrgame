@@ -9,7 +9,7 @@
                     "主线"
                 ],
                 "roi": [
-                    370,
+                    285,
                     640,
                     135,
                     70
@@ -51,7 +51,7 @@
                 "count": 50,
                 "connected": true,
                 "roi": [
-                    470,
+                    385,
                     640,
                     30,
                     30
@@ -77,7 +77,7 @@
                 "count": 200,
                 "connected": true,
                 "roi": [
-                    400,
+                    315,
                     685,
                     75,
                     20
@@ -87,29 +87,33 @@
     },
     "UI_Combat_MainStory_unselected_check": {
         "desc": "出击界面-主线任务(未选中)",
-        "recognition": {
-            "type": "ColorMatch",
-            "param": {
-                "lower": [
-                    55,
-                    55,
-                    55
-                ],
-                "upper": [
-                    80,
-                    80,
-                    80
-                ],
-                "count": 200,
-                "connected": true,
-                "roi": [
-                    400,
-                    690,
-                    75,
-                    5
-                ]
-            }
-        }
+        "recognition": "Or",
+        "any_of": [
+            {
+                "type": "ColorMatch",
+                "param": {
+                    "lower": [
+                        55,
+                        55,
+                        55
+                    ],
+                    "upper": [
+                        80,
+                        80,
+                        80
+                    ],
+                    "count": 200,
+                    "connected": true,
+                    "roi": [
+                        315,
+                        690,
+                        75,
+                        5
+                    ]
+                }
+            },
+            "UI_Combat_Reforger_selected"
+        ]
     },
     "UI_Combat_MaterialQuests": {
         "desc": "出击界面-资源收集",
@@ -121,7 +125,7 @@
                     "资源"
                 ],
                 "roi": [
-                    565,
+                    480,
                     640,
                     135,
                     70
@@ -163,7 +167,7 @@
                 "count": 50,
                 "connected": true,
                 "roi": [
-                    665,
+                    580,
                     640,
                     30,
                     30
@@ -189,7 +193,7 @@
                 "count": 200,
                 "connected": true,
                 "roi": [
-                    595,
+                    510,
                     685,
                     75,
                     20
@@ -199,29 +203,33 @@
     },
     "UI_Combat_MaterialQuests_unselected_check": {
         "desc": "出击界面-资源收集(未选中)",
-        "recognition": {
-            "type": "ColorMatch",
-            "param": {
-                "lower": [
-                    55,
-                    55,
-                    55
-                ],
-                "upper": [
-                    80,
-                    80,
-                    80
-                ],
-                "count": 200,
-                "connected": true,
-                "roi": [
-                    595,
-                    690,
-                    75,
-                    5
-                ]
-            }
-        }
+        "recognition": "Or",
+        "any_of": [
+            {
+                "type": "ColorMatch",
+                "param": {
+                    "lower": [
+                        55,
+                        55,
+                        55
+                    ],
+                    "upper": [
+                        80,
+                        80,
+                        80
+                    ],
+                    "count": 200,
+                    "connected": true,
+                    "roi": [
+                        510,
+                        690,
+                        75,
+                        5
+                    ]
+                }
+            },
+            "UI_Combat_Reforger_selected"
+        ]
     },
     "UI_Combat_SkillMaterial": {
         "desc": "出击界面-技能演练",
@@ -233,7 +241,7 @@
                     "技能"
                 ],
                 "roi": [
-                    760,
+                    675,
                     640,
                     135,
                     70
@@ -275,7 +283,7 @@
                 "count": 50,
                 "connected": true,
                 "roi": [
-                    860,
+                    775,
                     640,
                     30,
                     30
@@ -301,7 +309,7 @@
                 "count": 200,
                 "connected": true,
                 "roi": [
-                    790,
+                    705,
                     685,
                     75,
                     20
@@ -311,6 +319,105 @@
     },
     "UI_Combat_SkillMaterial_unselected_check": {
         "desc": "出击界面-技能演练(未选中)",
+        "recognition": "Or",
+        "any_of": [
+            {
+                "type": "ColorMatch",
+                "param": {
+                    "lower": [
+                        55,
+                        55,
+                        55
+                    ],
+                    "upper": [
+                        80,
+                        80,
+                        80
+                    ],
+                    "count": 200,
+                    "connected": true,
+                    "roi": [
+                        705,
+                        690,
+                        75,
+                        5
+                    ]
+                }
+            },
+            "UI_Combat_Reforger_selected"
+        ]
+    },
+    "UI_Combat_Reforger": {
+        "desc": "出击界面-特定打击",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "特定打击",
+                    "特定"
+                ],
+                "roi": [
+                    870,
+                    640,
+                    135,
+                    70
+                ]
+            }
+        }
+    },
+    "UI_Combat_Reforger_selected": {
+        "desc": "出击界面-特定打击(选中)",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "UI/Combat/reforger.png" // [847,663,35,25]
+                ],
+                "roi": [
+                    842,
+                    658,
+                    45,
+                    35
+                ]
+            }
+        }
+    },
+    "UI_Combat_Reforger_unselected": {
+        "desc": "出击界面-特定打击(未选中)",
+        "recognition": "And",
+        "all_of": [
+            "UI_Combat_Reforger",
+            "UI_Combat_Reforger_unselected_check"
+        ]
+    },
+    "UI_Combat_Reforger_redpoint": {
+        "desc": "出击界面-特定打击(红点)",
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "lower": [
+                    211,
+                    73,
+                    31
+                ],
+                "upper": [
+                    255,
+                    112,
+                    63
+                ],
+                "count": 50,
+                "connected": true,
+                "roi": [
+                    970,
+                    640,
+                    30,
+                    30
+                ]
+            }
+        }
+    },
+    "UI_Combat_Reforger_unselected_check": {
+        "desc": "出击界面-特定打击(未选中)",
         "recognition": {
             "type": "ColorMatch",
             "param": {
@@ -327,7 +434,7 @@
                 "count": 200,
                 "connected": true,
                 "roi": [
-                    790,
+                    900,
                     690,
                     75,
                     5

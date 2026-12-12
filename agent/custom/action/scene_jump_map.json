@@ -82,6 +82,11 @@
             "detect": "UI_Combat_SkillMaterial_selected",
             "parent": "Combat"
         },
+        "Combat_Reforger": {
+            "desc": "出击-特定打击",
+            "detect": "UI_Combat_Reforger_selected",
+            "parent": "Combat"
+        },
         "Combat_MaterialQuests_1": {
             "desc": "出击-资源收集",
             "detect": "UI_Combat_MaterialQuests_Field_1",
@@ -373,6 +378,14 @@
             "cost": 1,
             "jump": [
                 "SceneDo_Click_Combat_SkillMaterial"
+            ]
+        },
+        {
+            "from": "Combat",
+            "to": "Combat_Reforger",
+            "cost": 1,
+            "jump": [
+                "SceneDo_Click_Combat_Reforger"
             ]
         },
         {
