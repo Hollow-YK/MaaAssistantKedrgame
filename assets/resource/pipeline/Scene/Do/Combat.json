@@ -109,6 +109,16 @@
         "box_index": 1,
         "action": "Click"
     },
+    "SceneDo_Click_Combat_Reforger": {
+        "desc": "点击出击-特定打击页面",
+        "recognition": "And",
+        "all_of": [
+            "UI_Combat_Reforger_unselected",
+            "UI_Combat_Reforger"
+        ],
+        "box_index": 1,
+        "action": "Click"
+    },
     "SceneDo_Click_Combat_MaterialQuests_1": {
         "desc": "点击出击-资源收集-特别军费行动",
         "recognition": "And",

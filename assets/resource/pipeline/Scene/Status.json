@@ -28,7 +28,8 @@
         "all_of": [
             "UI_Combat_MainStory",
             "UI_Combat_MaterialQuests",
-            "UI_Combat_SkillMaterial"
+            "UI_Combat_SkillMaterial",
+            "UI_Combat_Reforger"
         ]
     },
     "Status_In_Stage": {
