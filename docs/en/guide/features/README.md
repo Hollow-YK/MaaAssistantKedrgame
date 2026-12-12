@@ -33,6 +33,7 @@ On the MAK home screen, click **添加任务** (“Add Task”) in the task list
 | 自动购物 (Auto Shop) | Goes to the 高账商店 (VIP Shop), picks items from the free and paid item groups, and purchases them automatically | [View details](/en/guide/features/shop.md) |
 | 赠送礼物 (Send Gift) | Sends gifts to friends one by one from the friend list until the daily limit is reached | [View details](/en/guide/features/send-gift.md) |
 | 自动回礼 (Return Gift) | Returns friendship points to every friend who sent you some today, based on the interaction history and in time order | [View details](/en/guide/features/return-gift.md) |
+| 主界面互动 (Main Menu Interaction) | Navigates to the main menu and then taps the center area of the screen five times | [View details](/en/guide/features/main-menu-interaction.md) |
 
 ---
 

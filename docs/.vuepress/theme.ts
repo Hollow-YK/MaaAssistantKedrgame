@@ -110,6 +110,7 @@ export default hopeTheme({
               "shop.md",
               "send-gift.md",
               "return-gift.md",
+              "main-menu-interaction.md",
             ],
           },
         ],
@@ -148,6 +149,7 @@ export default hopeTheme({
                   "shop.md",
                   "send-gift.md",
                   "return-gift.md",
+                  "main-menu-interaction.md",
                 ],
               },
               {
@@ -300,6 +302,7 @@ export default hopeTheme({
               "shop.md",
               "send-gift.md",
               "return-gift.md",
+              "main-menu-interaction.md",
             ],
           },
         ],
@@ -338,6 +341,7 @@ export default hopeTheme({
                   "shop.md",
                   "send-gift.md",
                   "return-gift.md",
+                  "main-menu-interaction.md",
                 ],
               },
               {

@@ -1,0 +1,17 @@
+{
+    "task": [
+        {
+            "name": "MainMenuInteraction",
+            "label": "$task.MainMenuInteraction.label",
+            "entry": "MainMenuInteractionMain",
+            "description": "$task.MainMenuInteraction.desc",
+            "option": [],
+            "group": [
+                "Daily"
+            ],
+            "controller": [
+                "ADB"
+            ]
+        }
+    ]
+}
