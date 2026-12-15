@@ -27,7 +27,7 @@
                 {
                     "name": "Yes",
                     "pipeline_override": {
-                        "Award_Task": {
+                        "AwardSub_Task": {
                             "enabled": true
                         }
                     },
@@ -40,7 +40,7 @@
                 {
                     "name": "No",
                     "pipeline_override": {
-                        "Award_Task": {
+                        "AwardSub_Task": {
                             "enabled": false
                         }
                     }
@@ -128,7 +128,7 @@
                 {
                     "name": "Yes",
                     "pipeline_override": {
-                        "Award_MaintenanceArea": {
+                        "AwardSub_MaintenanceArea": {
                             "enabled": true
                         },
                         "Award_MaintenanceArea_Click:Again": {
@@ -145,7 +145,7 @@
                 {
                     "name": "No",
                     "pipeline_override": {
-                        "Award_MaintenanceArea": {
+                        "AwardSub_MaintenanceArea": {
                             "enabled": false
                         }
                     }
