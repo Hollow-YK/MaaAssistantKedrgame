@@ -69,22 +69,22 @@
         },
         "Combat_MainStory": {
             "desc": "出击-主线任务",
-            "detect": "UI_Combat_MainStory_selected",
+            "detect": "UI_Combat_MainStory_Tab_selected",
             "parent": "Combat"
         },
         "Combat_MaterialQuests": {
             "desc": "出击-资源收集",
-            "detect": "UI_Combat_MaterialQuests_selected",
+            "detect": "UI_Combat_MaterialQuests_Tab_selected",
             "parent": "Combat"
         },
         "Combat_SkillMaterial": {
             "desc": "出击-技能演练",
-            "detect": "UI_Combat_SkillMaterial_selected",
+            "detect": "UI_Combat_SkillMaterial_Tab_selected",
             "parent": "Combat"
         },
         "Combat_Reforger": {
             "desc": "出击-特定打击",
-            "detect": "UI_Combat_Reforger_selected",
+            "detect": "UI_Combat_Reforger_Tab_selected",
             "parent": "Combat"
         },
         "Combat_MaterialQuests_1": {
@@ -116,6 +116,31 @@
             "desc": "出击-技能演练-专业技能演练",
             "detect": "UI_Combat_SkillMaterial_Field_2",
             "parent": "Combat_Field"
+        },
+        "Combat_Reforger_Field": {
+            "desc": "出击-特定打击子页面"
+        },
+        "Combat_Reforger_1": {
+            "desc": "出击-特定打击-预定推演",
+            "detect": "UI_Combat_Reforger_1",
+            "parent": "Combat_Reforger_Field"
+        },
+        "Combat_Reforger_2": {
+            "desc": "出击-特定打击-最终阻击",
+            "detect": "UI_Combat_Reforger_2",
+            "parent": "Combat_Reforger_Field"
+        },
+        "Combat_Reforger_2_Ranking": {
+            "desc": "出击-特定打击-演习排名",
+            "detect": "SceneDo_Close_Combat_Reforger_2_Ranking"
+        },
+        "Combat_Reforger_2_RewardInfo": {
+            "desc": "出击-特定打击-奖励信息",
+            "detect": "SceneDo_Close_Combat_Reforger_2_RewardInfo"
+        },
+        "Combat_Reforger_2_AssistHistory": {
+            "desc": "出击-特定打击-助战履历",
+            "detect": "SceneDo_Close_Combat_Reforger_2_AssistHistory"
         },
         // -----
         // MARK: 商店
@@ -371,7 +396,7 @@
             "to": "Combat_MainStory",
             "cost": 1,
             "jump": [
-                "SceneDo_Click_Combat_MainStory"
+                "SceneDo_Click_Combat_MainStory_Tab"
             ]
         },
         {
@@ -379,7 +404,7 @@
             "to": "Combat_MaterialQuests",
             "cost": 1,
             "jump": [
-                "SceneDo_Click_Combat_MaterialQuests"
+                "SceneDo_Click_Combat_MaterialQuests_Tab"
             ]
         },
         {
@@ -387,7 +412,7 @@
             "to": "Combat_SkillMaterial",
             "cost": 1,
             "jump": [
-                "SceneDo_Click_Combat_SkillMaterial"
+                "SceneDo_Click_Combat_SkillMaterial_Tab"
             ]
         },
         {
@@ -395,7 +420,87 @@
             "to": "Combat_Reforger",
             "cost": 1,
             "jump": [
-                "SceneDo_Click_Combat_Reforger"
+                "SceneDo_Click_Combat_Reforger_Tab"
+            ]
+        },
+        {
+            "from": "Combat_Reforger",
+            "to": "Combat_Reforger_1",
+            "cost": 1,
+            "jump": [
+                "SceneDo_Click_Combat_Reforger_Entrance1"
+            ]
+        },
+        {
+            "from": "Combat_Reforger_1",
+            "to": "Combat_Reforger",
+            "cost": 1,
+            "jump": [
+                "SceneDo_PauseBackButton"
+            ]
+        },
+        {
+            "from": "Combat_Reforger",
+            "to": "Combat_Reforger_2",
+            "cost": 1,
+            "jump": [
+                "SceneDo_Click_Combat_Reforger_Entrance2"
+            ]
+        },
+        {
+            "from": "Combat_Reforger_2",
+            "to": "Combat_Reforger",
+            "cost": 1,
+            "jump": [
+                "SceneDo_PauseBackButton"
+            ]
+        },
+        {
+            "from": "Combat_Reforger_2",
+            "to": "Combat_Reforger_2_Ranking",
+            "cost": 1,
+            "jump": [
+                "SceneDo_Click_Combat_Reforger_2_Ranking_Button"
+            ]
+        },
+        {
+            "from": "Combat_Reforger_2_Ranking",
+            "to": "Combat_Reforger_2",
+            "cost": 1,
+            "jump": [
+                "SceneDo_Close_Combat_Reforger_2_Ranking"
+            ]
+        },
+        {
+            "from": "Combat_Reforger_2",
+            "to": "Combat_Reforger_2_RewardInfo",
+            "cost": 1,
+            "jump": [
+                "SceneDo_Click_Combat_Reforger_2_RewardInfo_Button"
+            ]
+        },
+        {
+            "from": "Combat_Reforger_2_RewardInfo",
+            "to": "Combat_Reforger_2",
+            "cost": 1,
+            "jump": [
+                "SceneDo_Close_Combat_Reforger_2_RewardInfo"
+            ]
+        },
+        {
+            "from": "Combat_Reforger_2",
+            "to": "Combat_Reforger_2_AssistHistory",
+            "cost": 1,
+            "jump": [
+                "SceneDo_Click_Combat_Reforger_2_AssistHistory_Button"
+            ]
+        },
+        {
+            "from": "Combat_Reforger_2_AssistHistory",
+            "to": "Combat_Reforger_2",
+            "cost": 1,
+            "jump": [
+                "SceneDo_Close_Combat_Reforger_2_AssistHistory"
             ]
         },
         {
@@ -419,7 +524,7 @@
             "to": "Combat_MaterialQuests_1",
             "cost": 1,
             "jump": [
-                "SceneDo_Click_Combat_MaterialQuests_1"
+                "SceneDo_Click_Combat_MaterialQuests_Entrance1"
             ]
         },
         {
@@ -427,7 +532,7 @@
             "to": "Combat_MaterialQuests_2",
             "cost": 1,
             "jump": [
-                "SceneDo_Click_Combat_MaterialQuests_2"
+                "SceneDo_Click_Combat_MaterialQuests_Entrance2"
             ]
         },
         {
@@ -435,7 +540,7 @@
             "to": "Combat_MaterialQuests_3",
             "cost": 1,
             "jump": [
-                "SceneDo_Click_Combat_MaterialQuests_3"
+                "SceneDo_Click_Combat_MaterialQuests_Entrance3"
             ]
         },
         {
@@ -443,7 +548,7 @@
             "to": "Combat_MaterialQuests_2",
             "cost": 1,
             "jump": [
-                "SceneDo_Combat_Field_next"
+                "SceneDo_Click_Combat_Field_Next_Button"
             ]
         },
         {
@@ -451,7 +556,7 @@
             "to": "Combat_MaterialQuests_1",
             "cost": 1,
             "jump": [
-                "SceneDo_Combat_Field_last"
+                "SceneDo_Click_Combat_Field_Last_Button"
             ]
         },
         {
@@ -459,7 +564,7 @@
             "to": "Combat_MaterialQuests_3",
             "cost": 1,
             "jump": [
-                "SceneDo_Combat_Field_next"
+                "SceneDo_Click_Combat_Field_Next_Button"
             ]
         },
         {
@@ -467,7 +572,7 @@
             "to": "Combat_MaterialQuests_2",
             "cost": 1,
             "jump": [
-                "SceneDo_Combat_Field_last"
+                "SceneDo_Click_Combat_Field_Last_Button"
             ]
         },
         {
@@ -475,7 +580,7 @@
             "to": "Combat_MaterialQuests_4",
             "cost": 1,
             "jump": [
-                "SceneDo_Combat_Field_next"
+                "SceneDo_Click_Combat_Field_Next_Button"
             ]
         },
         {
@@ -483,7 +588,7 @@
             "to": "Combat_MaterialQuests_3",
             "cost": 1,
             "jump": [
-                "SceneDo_Combat_Field_last"
+                "SceneDo_Click_Combat_Field_Last_Button"
             ]
         },
         {
@@ -491,7 +596,7 @@
             "to": "Combat_SkillMaterial_1",
             "cost": 1,
             "jump": [
-                "SceneDo_Click_Combat_SkillMaterial_1"
+                "SceneDo_Click_Combat_SkillMaterial_Entrance1"
             ]
         },
         {
@@ -499,7 +604,7 @@
             "to": "Combat_SkillMaterial_2",
             "cost": 1,
             "jump": [
-                "SceneDo_Click_Combat_SkillMaterial_2"
+                "SceneDo_Click_Combat_SkillMaterial_Entrance2"
             ]
         },
         {
@@ -531,7 +636,7 @@
             "to": "Combat_Field",
             "cost": 1,
             "jump": [
-                "SceneDo_Click_StageDetails_Close"
+                "SceneDo_Click_StageDetails_Close_Button"
             ]
         },
         // -----

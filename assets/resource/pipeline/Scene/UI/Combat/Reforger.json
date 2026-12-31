@@ -1,0 +1,208 @@
+{
+    "UI_Combat_Reforger_Entrance1": {
+        "desc": "出击界面-特定打击-预定推演",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "UI/Combat/Reforger/Entrance1.png", // [887,140,393,148]
+                "roi": [
+                    877,
+                    130,
+                    403,
+                    168
+                ]
+            }
+        }
+    },
+    "UI_Combat_Reforger_Entrance2": {
+        "desc": "出击界面-特定打击-最终阻击",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "UI/Combat/Reforger/Entrance2.png", // [887,471,393,148]
+                "roi": [
+                    877,
+                    461,
+                    403,
+                    168
+                ]
+            }
+        }
+    },
+    "UI_Combat_Reforger_1": {
+        "desc": "出击界面-特定打击-预定推演",
+        "recognition": "And",
+        "all_of": [
+            "UI_Combat_Reforger_1_Entrance1"
+        ]
+    },
+    "UI_Combat_Reforger_1_Entrance1": {
+        "desc": "出击界面-特定打击-预定推演-进入集结阶段",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "UI/Combat/Reforger/1_Entrance1.png", // [500,193,280,288]
+                "roi": [
+                    490,
+                    183,
+                    300,
+                    308
+                ]
+            }
+        }
+    },
+    "UI_Combat_Reforger_1_SweepAll_Button": {
+        "desc": "出击界面-特定打击-预定推演-一键扫荡",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "扫荡全部关卡"
+                ],
+                "roi": [
+                    565,
+                    580,
+                    151,
+                    33
+                ]
+            }
+        }
+    },
+    "UI_Combat_Reforger_2": {
+        "desc": "出击界面-特定打击-最终阻击",
+        "recognition": "And",
+        "all_of": [
+            "UI_Combat_Reforger_2_Ranking_Button",
+            "UI_Combat_Reforger_2_RewardInfo_Button",
+            "UI_Combat_Reforger_2_AssistHistory_Button"
+        ]
+    },
+    "UI_Combat_Reforger_2_Assist_Button": {
+        "desc": "出击界面-特定打击-最终阻击-助战",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "助战"
+                ],
+                "roi": [
+                    203,
+                    463,
+                    86,
+                    32
+                ]
+            }
+        }
+    },
+    "UI_Combat_Reforger_2_Ranking_Button": {
+        "desc": "出击界面-特定打击-最终阻击-演习排名按钮",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "UI/Combat/Reforger/2_Ranking_Button.png", // [28,518,43,43]
+                "roi": [
+                    4,
+                    504,
+                    91,
+                    88
+                ]
+            }
+        }
+    },
+    "UI_Combat_Reforger_2_RewardInfo_Button": {
+        "desc": "出击界面-特定打击-最终阻击-奖励信息按钮",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "UI/Combat/Reforger/2_RewardInfo_Button.png", // [122,517,52,44]
+                "roi": [
+                    100,
+                    504,
+                    91,
+                    88
+                ]
+            }
+        }
+    },
+    "UI_Combat_Reforger_2_AssistHistory_Button": {
+        "desc": "出击界面-特定打击-最终阻击-助战履历按钮",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "UI/Combat/Reforger/2_AssistHistory_Button.png", // [224,518,43,43]
+                "roi": [
+                    200,
+                    504,
+                    91,
+                    88
+                ]
+            }
+        }
+    },
+    "UI_Combat_Reforger_2_Modal_Close_Button": {
+        "desc": "出击界面-特定打击-最终阻击-子页面关闭按钮",
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "UI/Combat/Reforger/2_Modal_Close_Button.png", // [1104,39,35,35]
+                "roi": [
+                    1040,
+                    30,
+                    130,
+                    130
+                ]
+            }
+        }
+    },
+    "UI_Combat_Reforger_2_Ranking": {
+        "desc": "出击界面-特定打击-演习排名页面",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "演习排名"
+                ],
+                "roi": [
+                    135,
+                    35,
+                    105,
+                    40
+                ]
+            }
+        }
+    },
+    "UI_Combat_Reforger_2_RewardInfo": {
+        "desc": "出击界面-特定打击-奖励信息页面",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "奖励信息"
+                ],
+                "roi": [
+                    132,
+                    30,
+                    110,
+                    45
+                ]
+            }
+        }
+    },
+    "UI_Combat_Reforger_2_AssistHistory": {
+        "desc": "出击界面-特定打击-助战履历页面",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "助战履历"
+                ],
+                "roi": [
+                    186,
+                    108,
+                    105,
+                    40
+                ]
+            }
+        }
+    }
+}

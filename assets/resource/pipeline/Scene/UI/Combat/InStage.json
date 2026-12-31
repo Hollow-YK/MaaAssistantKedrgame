@@ -1,11 +1,11 @@
 {
-    "UI_Combat_InStage_active": {
+    "UI_Combat_InStage_Active_Text": {
         "desc": "战斗中-作战进行中",
         "recognition": {
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "UI/Combat/InStage/active.png"
+                    "UI/Combat/InStage/Active_Text.png"
                 ],
                 "roi": [
                     240,
@@ -16,13 +16,13 @@
             }
         }
     },
-    "UI_Combat_InStage_pause": {
+    "UI_Combat_InStage_Pause_Button": {
         "desc": "战斗中-暂停键",
         "recognition": {
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "UI/Combat/InStage/pause.png"
+                    "UI/Combat/InStage/Pause_Button.png"
                 ],
                 "roi": [
                     765,
@@ -33,13 +33,13 @@
             }
         }
     },
-    "UI_Combat_InStage_continue": {
+    "UI_Combat_InStage_Continue_Button": {
         "desc": "战斗中-继续键",
         "recognition": {
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "UI/Combat/InStage/continue.png"
+                    "UI/Combat/InStage/Continue_Button.png"
                 ],
                 "roi": [
                     765,

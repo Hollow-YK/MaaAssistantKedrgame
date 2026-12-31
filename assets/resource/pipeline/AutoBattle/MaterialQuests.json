@@ -78,7 +78,7 @@
         "action": "Click",
         "next": [
             "[JumpBack]AutoBattle_MaterialQuests_Click:speed2x",
-            "[JumpBack]UI_Combat_InStage_active",
+            "[JumpBack]UI_Combat_InStage_Active_Text",
             "[JumpBack]SceneDo_Click_Stage_finish",
             "[JumpBack]SceneDo_GetItem",
             "AutoBattleStage"

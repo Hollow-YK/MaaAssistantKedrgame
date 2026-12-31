@@ -54,7 +54,7 @@ File: `assets/resource/pipeline/AutoBattle/MaterialQuests.json`
 - `AutoBattle_MaterialQuests_Click:Start3`: recognizes and clicks the in-map “作战开始” (Commence Operation) button (`UI/Combat/Start3.png`). The battle begins after the click.
   - `next` contains:
     - `[JumpBack]AutoBattle_MaterialQuests_Click:speed2x`: attempts to enable 2× speed. (Not handled yet.)
-    - `[JumpBack]UI_Combat_InStage_active`: waits while the battle is in progress.
+    - `[JumpBack]UI_Combat_InStage_Active_Text`: waits while the battle is in progress.
     - `[JumpBack]SceneDo_Click_Stage_finish`: waits for the results.
     - `[JumpBack]SceneDo_GetItem`: claims the battle rewards.
     - `AutoBattleStage`: returns to the stage page to begin the next loop.

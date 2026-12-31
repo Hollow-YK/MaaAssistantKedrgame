@@ -76,7 +76,7 @@ Pipeline 入口文件：`assets/resource/pipeline/AutoSweep.json`
 - `AutoSweep_Field_MaterialQuests`：资源收集区域选择（特别军费行动 / 作战体能训练 / 兵种能力评级 / 载具对抗演练）。
 - `AutoSweep_Stage_MaterialQuests_N`：各区域的具体关卡选择。
 - `AutoSweep_Field_SkillMaterial`：技能演练区域选择（基础技能演练 / 专业技能演练）。除跳转目标与区域标题外，还会把 `AutoSweepStage.next` 覆盖为 `AutoSweep_Stage_SkillMaterial`。
-- `AutoSweep_Stage_SkillMaterial_N`：技能演练各区域的具体关卡选择（1-1 ~ 1-3 / 2-1 ~ 2-3），通过 `pipeline_override` 注入 `AutoSweep_Stage_SkillMaterial.all_of`（对应 `UI_Combat_SkillMaterial_N_Stage_M` 节点）。
+- `AutoSweep_Stage_SkillMaterial_N`：技能演练各区域的具体关卡选择（1-1 ~ 1-3 / 2-1 ~ 2-3），通过 `pipeline_override` 注入 `AutoSweep_Stage_SkillMaterial.all_of`（对应 `UI_Combat_SkillMaterial_Field_N_Stage_M` 节点）。
 - `AutoSweep_SweepMode`：刷取方式（`用尽体力` / `指定次数`），通过 `pipeline_override` 注入 `AutoSweepManager.attach.sweep_mode`（`exhaust` / `count`）。选择「指定次数」时挂出 `AutoSweep_SweepCount`。
 - `AutoSweep_SweepCount`：刷取次数输入框（正整数，`pipeline_type: int`、`verify: ^[1-9]\d*$`），注入 `AutoSweepManager.attach.sweep_count`；只在指定次数模式下出现。
 - `AutoSweep_BatchSize`：自动战斗倍率（`auto` 最大次数 / `1`-`6` 固定次数），注入 `AutoSweepManager.attach.batch_size`。

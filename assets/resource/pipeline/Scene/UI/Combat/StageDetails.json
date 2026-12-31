@@ -4,19 +4,19 @@
             "type": "And",
             "param": {
                 "all_of": [
-                    "UI_Combat_StageDetails_Close",
-                    "UI_Combat_StageDetails_Quit",
-                    "UI_Combat_StageDetails_Start"
+                    "UI_Combat_StageDetails_Close_Button",
+                    "UI_Combat_StageDetails_Quit_Button",
+                    "UI_Combat_StageDetails_Start_Button"
                 ]
             }
         }
     },
-    "UI_Combat_StageDetails_Close": {
+    "UI_Combat_StageDetails_Close_Button": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "UI/Combat/StageDetails/Close.png" // [1101,41,34,35]
+                    "UI/Combat/StageDetails/Close_Button.png" // [1101,41,34,35]
                 ],
                 "roi": [
                     1091,
@@ -27,7 +27,7 @@
             }
         }
     },
-    "UI_Combat_StageDetails_Quit": {
+    "UI_Combat_StageDetails_Quit_Button": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -43,7 +43,7 @@
             }
         }
     },
-    "UI_Combat_StageDetails_Start": {
+    "UI_Combat_StageDetails_Start_Button": {
         "recognition": {
             "type": "OCR",
             "param": {

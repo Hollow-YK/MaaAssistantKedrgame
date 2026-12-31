@@ -50,7 +50,7 @@ Pipeline 入口文件：`assets/resource/pipeline/AutoBattle.json`
 - `AutoBattle_MaterialQuests_Click:Start3`：识别并点击地图内「作战开始」按钮（`UI/Combat/Start3.png`）。点击后进入战斗过程。
   - next 包含：
     - `[JumpBack]AutoBattle_MaterialQuests_Click:speed2x`：尝试二倍速。（暂未处理）
-    - `[JumpBack]UI_Combat_InStage_active`：等待战斗中。
+    - `[JumpBack]UI_Combat_InStage_Active_Text`：等待战斗中。
     - `[JumpBack]SceneDo_Click_Stage_finish`：等待结算。
     - `[JumpBack]SceneDo_GetItem`：领取结算奖励。
     - `AutoBattleStage`：返回关卡页面开始下一次循环。

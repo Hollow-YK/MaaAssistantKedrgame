@@ -169,7 +169,7 @@ flowchart TD
 校验分支的处理：
 
 - `success`：已进入目标关卡 → 成功返回
-- `mismatch`：进入了其他关卡 → 点击 `UI_Combat_StageDetails_Close` 关闭详情，回地图重扫
+- `mismatch`：进入了其他关卡 → 点击 `UI_Combat_StageDetails_Close_Button` 关闭详情，回地图重扫
 - `failed`：未识别到关卡名（可能仍在加载）→ 同样关闭详情后重扫
 
 若确认无需校验（例如后续 pipeline 会自行确认状态），可将 `verify` 设为 `false`，点击后直接成功返回。

@@ -80,7 +80,7 @@ File: `assets/resource/tasks/AutoSweep.json`
 - `AutoSweep_Field_MaterialQuests`: resource-collection area selection (特别军费行动 / 作战体能训练 / 兵种能力评级 / 载具对抗演练).
 - `AutoSweep_Stage_MaterialQuests_N`: specific stage selection for each area.
 - `AutoSweep_Field_SkillMaterial`: skill-training area selection (基础技能演练 / 专业技能演练). Besides the jump target and area title it also overrides `AutoSweepStage.next` to `AutoSweep_Stage_SkillMaterial`.
-- `AutoSweep_Stage_SkillMaterial_N`: specific stage selection for each skill-training area (1-1 ~ 1-3 / 2-1 ~ 2-3), injecting `AutoSweep_Stage_SkillMaterial.all_of` (the matching `UI_Combat_SkillMaterial_N_Stage_M` node) via `pipeline_override`.
+- `AutoSweep_Stage_SkillMaterial_N`: specific stage selection for each skill-training area (1-1 ~ 1-3 / 2-1 ~ 2-3), injecting `AutoSweep_Stage_SkillMaterial.all_of` (the matching `UI_Combat_SkillMaterial_Field_N_Stage_M` node) via `pipeline_override`.
 - `AutoSweep_SweepMode`: sweep mode (`用尽体力` drain stamina / `指定次数` fixed count), injected into `AutoSweepManager.attach.sweep_mode` (`exhaust` / `count`) via `pipeline_override`. Selecting “指定次数” exposes `AutoSweep_SweepCount`.
 - `AutoSweep_SweepCount`: sweep-count input (positive integer, `pipeline_type: int`, `verify: ^[1-9]\d*$`), injected into `AutoSweepManager.attach.sweep_count`; only shown in fixed-count mode.
 - `AutoSweep_BatchSize`: Auto Battle multiplier (`auto` = maximum / `1`–`6` = fixed), injected into `AutoSweepManager.attach.batch_size`.

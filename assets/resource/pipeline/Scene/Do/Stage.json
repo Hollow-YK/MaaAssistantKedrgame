@@ -54,12 +54,12 @@
             }
         }
     },
-    "SceneDo_Click_StageDetails_Close": {
+    "SceneDo_Click_StageDetails_Close_Button": {
         "recognition": {
             "type": "And",
             "param": {
                 "all_of": [
-                    "UI_Combat_StageDetails_Close"
+                    "UI_Combat_StageDetails_Close_Button"
                 ]
             }
         },

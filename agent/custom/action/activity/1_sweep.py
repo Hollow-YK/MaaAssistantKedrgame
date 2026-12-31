@@ -59,7 +59,7 @@ class AutoSweepActivity1Manager(AutoSweepManager):
         print(f"[AutoSweep_Activity_1_Manager] 剩余挑战次数: {current}/{total}")
         if current <= 0:
             print("[AutoSweep_Activity_1_Manager] 挑战次数不足，点击关闭按钮回到地图")
-            self._click_node(context, "UI_Combat_StageDetails_Close")
+            self._click_node(context, "UI_Combat_StageDetails_Close_Button")
             return CustomAction.RunResult(success=True)
 
         # ── 2. 确保扫荡已解锁并开启 ──

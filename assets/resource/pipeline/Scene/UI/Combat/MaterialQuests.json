@@ -1,11 +1,11 @@
 {
-    "UI_Combat_MaterialQuests_1": {
+    "UI_Combat_MaterialQuests_Entrance1": {
         "desc": "出击界面-资源收集-特别军费行动",
         "recognition": {
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "UI/Combat/MaterialQuests/1.png"
+                    "UI/Combat/MaterialQuests/Entrance1.png"
                     // [47,170,260,340]
                 ],
                 "roi": [
@@ -18,13 +18,13 @@
             }
         }
     },
-    "UI_Combat_MaterialQuests_2": {
+    "UI_Combat_MaterialQuests_Entrance2": {
         "desc": "出击界面-资源收集-作战体能训练",
         "recognition": {
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "UI/Combat/MaterialQuests/2.png"
+                    "UI/Combat/MaterialQuests/Entrance2.png"
                     // [400,170,260,340]
                 ],
                 "roi": [
@@ -37,13 +37,13 @@
             }
         }
     },
-    "UI_Combat_MaterialQuests_3": {
+    "UI_Combat_MaterialQuests_Entrance3": {
         "desc": "出击界面-资源收集-兵种能力评级",
         "recognition": {
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "UI/Combat/MaterialQuests/3.png"
+                    "UI/Combat/MaterialQuests/Entrance3.png"
                     // [753,170,260,340]
                 ],
                 "roi": [
@@ -56,13 +56,13 @@
             }
         }
     },
-    "UI_Combat_MaterialQuests_4": {
+    "UI_Combat_MaterialQuests_Entrance4": {
         "desc": "出击界面-资源收集-载具对抗演练",
         "recognition": {
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "UI/Combat/MaterialQuests/4.png"
+                    "UI/Combat/MaterialQuests/Entrance4.png"
                 ],
                 "roi": [
                     0,

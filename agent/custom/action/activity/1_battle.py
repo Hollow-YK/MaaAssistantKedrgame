@@ -423,10 +423,10 @@ class AutoBattleActivity1BattleEX211(CustomAction):
         for _ in range(30):
             if stop_requested(context):
                 return False
-            if self._node_hit(context, "UI_Combat_InStage_continue"):
+            if self._node_hit(context, "UI_Combat_InStage_Continue_Button"):
                 print("[Battle] 已暂停（识别到 continue）")
                 return True
-            self._click_node(context, "UI_Combat_InStage_pause", attempts=1)
+            self._click_node(context, "UI_Combat_InStage_Pause_Button", attempts=1)
             if not interruptible_sleep(context, 0.5):
                 return False
         print("[Battle] 未成功暂停")
@@ -502,7 +502,7 @@ class AutoBattleActivity1BattleEX211(CustomAction):
 
     # ---------- 七、继续游戏 ----------
     def _resume_game(self, context: Context) -> bool:
-        return self._click_node(context, "UI_Combat_InStage_continue")
+        return self._click_node(context, "UI_Combat_InStage_Continue_Button")
 
     # ---------- 八、战斗中循环 ----------
     def _battle_loop(self, context: Context) -> bool:
@@ -682,7 +682,7 @@ class AutoBattleActivity1BattleEX211(CustomAction):
         """战斗中判断：active 命中则一定在战斗；active 消失且
         OCR [14,6,270,119] 识别到"战斗胜利/战斗失败"时视为战斗结束。"""
         image = self._screencap(context)
-        active = context.run_recognition("UI_Combat_InStage_active", image)
+        active = context.run_recognition("UI_Combat_InStage_Active_Text", image)
         if active and active.hit:
             return False
         detail = context.run_recognition_direct(

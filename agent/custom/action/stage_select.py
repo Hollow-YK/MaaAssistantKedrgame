@@ -301,7 +301,7 @@ class StageSelect(CustomAction):
                         f"[Stage_Select] 未识别到关卡名，关闭关卡详情后重新寻找 {stage}"
                     )
                 # 回到选关地图后重扫本屏（目标已识别到，无需滑动）
-                self._click_node(context, "UI_Combat_StageDetails_Close")
+                self._click_node(context, "UI_Combat_StageDetails_Close_Button")
                 view_hits.clear()
                 last_view = None
                 unchanged = 0

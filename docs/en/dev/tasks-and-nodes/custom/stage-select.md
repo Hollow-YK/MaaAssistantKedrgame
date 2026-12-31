@@ -170,7 +170,7 @@ while only after **the map has been recognized successfully once** does a run of
 Handling of the verification branches:
 
 - `success`: entered the target stage → return success
-- `mismatch`: entered another stage → click `UI_Combat_StageDetails_Close` to close the details, then rescan the map
+- `mismatch`: entered another stage → click `UI_Combat_StageDetails_Close_Button` to close the details, then rescan the map
 - `failed`: the stage name was not recognized (it may still be loading) → likewise close the details and rescan
 
 If verification is confirmed unnecessary (for example, a later pipeline confirms the state itself), set `verify` to `false` to return success immediately after the click.
