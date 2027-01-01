@@ -12,24 +12,24 @@
     "AnySceneEnter_Combat_MainStory": {
         "desc": "任意场景进入出击-主线任务页面",
         "next": [
-            "UI_Combat_MainStory_selected",
-            "[JumpBack]SceneDo_Click_Combat_MainStory",
+            "UI_Combat_MainStory_Tab_selected",
+            "[JumpBack]SceneDo_Click_Combat_MainStory_Tab",
             "[JumpBack]AnySceneEnter_Combat"
         ]
     },
     "AnySceneEnter_Combat_MaterialQuests": {
         "desc": "任意场景进入出击-资源收集页面",
         "next": [
-            "UI_Combat_MaterialQuests_selected",
-            "[JumpBack]SceneDo_Click_Combat_MaterialQuests",
+            "UI_Combat_MaterialQuests_Tab_selected",
+            "[JumpBack]SceneDo_Click_Combat_MaterialQuests_Tab",
             "[JumpBack]AnySceneEnter_Combat"
         ]
     },
     "AnySceneEnter_Combat_SkillMaterial": {
         "desc": "任意场景进入出击-技能演练页面",
         "next": [
-            "UI_Combat_SkillMaterial_selected",
-            "[JumpBack]SceneDo_Click_Combat_SkillMaterial",
+            "UI_Combat_SkillMaterial_Tab_selected",
+            "[JumpBack]SceneDo_Click_Combat_SkillMaterial_Tab",
             "[JumpBack]AnySceneEnter_Combat"
         ]
     },
@@ -37,7 +37,7 @@
         "desc": "任意场景进入出击-资源收集-特别军费行动页面",
         "next": [
             "[JumpBack]SceneDo_Combat_MaterialQuests_Swipe2begin",
-            "SceneDo_Click_Combat_MaterialQuests_1",
+            "SceneDo_Click_Combat_MaterialQuests_Entrance1",
             "[JumpBack]AnySceneEnter_Combat_MaterialQuests"
         ]
     },
@@ -45,7 +45,7 @@
         "desc": "任意场景进入出击-资源收集-作战体能训练页面",
         "next": [
             "[JumpBack]SceneDo_Combat_MaterialQuests_Swipe2begin",
-            "SceneDo_Click_Combat_MaterialQuests_2",
+            "SceneDo_Click_Combat_MaterialQuests_Entrance2",
             "[JumpBack]AnySceneEnter_Combat_MaterialQuests"
         ]
     },
@@ -53,7 +53,7 @@
         "desc": "任意场景进入出击-资源收集-兵种能力评级页面",
         "next": [
             "[JumpBack]SceneDo_Combat_MaterialQuests_Swipe2begin",
-            "SceneDo_Click_Combat_MaterialQuests_3",
+            "SceneDo_Click_Combat_MaterialQuests_Entrance3",
             "[JumpBack]AnySceneEnter_Combat_MaterialQuests"
         ]
     },
@@ -62,21 +62,21 @@
         "next": [
             "[JumpBack]SceneDo_Combat_MaterialQuests_Swipe2begin",
             "[JumpBack]SceneDo_Combat_MaterialQuests_Swipe2next",
-            "SceneDo_Click_Combat_MaterialQuests_4",
+            "SceneDo_Click_Combat_MaterialQuests_Entrance4",
             "[JumpBack]AnySceneEnter_Combat_MaterialQuests"
         ]
     },
     "AnySceneEnter_Combat_SkillMaterial_1": {
         "desc": "任意场景进入出击-技能演练-基础技能演练页面",
         "next": [
-            "SceneDo_Click_Combat_SkillMaterial_1",
+            "SceneDo_Click_Combat_SkillMaterial_Entrance1",
             "[JumpBack]AnySceneEnter_Combat_SkillMaterial"
         ]
     },
     "AnySceneEnter_Combat_SkillMaterial_2": {
         "desc": "任意场景进入出击-技能演练-专业技能演练页面",
         "next": [
-            "SceneDo_Click_Combat_SkillMaterial_2",
+            "SceneDo_Click_Combat_SkillMaterial_Entrance2",
             "[JumpBack]AnySceneEnter_Combat_SkillMaterial"
         ]
     },
@@ -93,93 +93,186 @@
         "box_index": 1,
         "action": "Click"
     },
-    "SceneDo_Click_Combat_MainStory": {
+    "SceneDo_Click_Combat_MainStory_Tab": {
         "desc": "点击出击-主线任务页面",
         "recognition": "And",
         "all_of": [
-            "UI_Combat_MainStory_unselected",
-            "UI_Combat_MainStory"
+            "UI_Combat_MainStory_Tab_unselected",
+            "UI_Combat_MainStory_Tab"
         ],
         "box_index": 1,
         "action": "Click"
     },
-    "SceneDo_Click_Combat_MaterialQuests": {
+    "SceneDo_Click_Combat_MaterialQuests_Tab": {
         "desc": "点击出击-资源收集页面",
         "recognition": "And",
         "all_of": [
-            "UI_Combat_MaterialQuests_unselected",
-            "UI_Combat_MaterialQuests"
+            "UI_Combat_MaterialQuests_Tab_unselected",
+            "UI_Combat_MaterialQuests_Tab"
         ],
         "box_index": 1,
         "action": "Click"
     },
-    "SceneDo_Click_Combat_SkillMaterial": {
+    "SceneDo_Click_Combat_SkillMaterial_Tab": {
         "desc": "点击出击-技能演练页面",
         "recognition": "And",
         "all_of": [
-            "UI_Combat_SkillMaterial_unselected",
-            "UI_Combat_SkillMaterial"
+            "UI_Combat_SkillMaterial_Tab_unselected",
+            "UI_Combat_SkillMaterial_Tab"
         ],
         "box_index": 1,
         "action": "Click"
     },
-    "SceneDo_Click_Combat_Reforger": {
+    "SceneDo_Click_Combat_Reforger_Tab": {
         "desc": "点击出击-特定打击页面",
         "recognition": "And",
         "all_of": [
-            "UI_Combat_Reforger_unselected",
-            "UI_Combat_Reforger"
+            "UI_Combat_Reforger_Tab_unselected",
+            "UI_Combat_Reforger_Tab"
         ],
         "box_index": 1,
         "action": "Click"
     },
-    "SceneDo_Click_Combat_MaterialQuests_1": {
+    "SceneDo_Click_Combat_MaterialQuests_Entrance1": {
         "desc": "点击出击-资源收集-特别军费行动",
         "recognition": "And",
         "all_of": [
-            "UI_Combat_MaterialQuests_1"
+            "UI_Combat_MaterialQuests_Entrance1"
         ],
         "action": "Click"
     },
-    "SceneDo_Click_Combat_MaterialQuests_2": {
+    "SceneDo_Click_Combat_MaterialQuests_Entrance2": {
         "desc": "点击出击-资源收集-作战体能训练",
         "recognition": "And",
         "all_of": [
-            "UI_Combat_MaterialQuests_2"
+            "UI_Combat_MaterialQuests_Entrance2"
         ],
         "action": "Click"
     },
-    "SceneDo_Click_Combat_MaterialQuests_3": {
+    "SceneDo_Click_Combat_MaterialQuests_Entrance3": {
         "desc": "点击出击-资源收集-兵种能力评级",
         "recognition": "And",
         "all_of": [
-            "UI_Combat_MaterialQuests_3"
+            "UI_Combat_MaterialQuests_Entrance3"
         ],
         "action": "Click"
     },
-    "SceneDo_Click_Combat_MaterialQuests_4": {
+    "SceneDo_Click_Combat_MaterialQuests_Entrance4": {
         "desc": "点击出击-资源收集-载具对抗演练",
         "recognition": "And",
         "all_of": [
-            "UI_Combat_MaterialQuests_4"
+            "UI_Combat_MaterialQuests_Entrance4"
         ],
         "action": "Click"
     },
-    "SceneDo_Click_Combat_SkillMaterial_1": {
+    "SceneDo_Click_Combat_SkillMaterial_Entrance1": {
         "desc": "点击出击-技能演练-基础技能演练",
         "recognition": "And",
         "all_of": [
-            "UI_Combat_SkillMaterial_1"
+            "UI_Combat_SkillMaterial_Entrance1"
         ],
         "action": "Click"
     },
-    "SceneDo_Click_Combat_SkillMaterial_2": {
+    "SceneDo_Click_Combat_SkillMaterial_Entrance2": {
         "desc": "点击出击-技能演练-专业技能演练",
         "recognition": "And",
         "all_of": [
-            "UI_Combat_SkillMaterial_2"
+            "UI_Combat_SkillMaterial_Entrance2"
         ],
         "action": "Click"
+    },
+    "SceneDo_Click_Combat_Reforger_Entrance1": {
+        "desc": "点击出击-特定打击-预定推演",
+        "recognition": "And",
+        "all_of": [
+            "UI_Combat_Reforger_Entrance1"
+        ],
+        "action": "Click"
+    },
+    "SceneDo_Click_Combat_Reforger_Entrance2": {
+        "desc": "点击出击-特定打击-最终阻击",
+        "recognition": "And",
+        "all_of": [
+            "UI_Combat_Reforger_Entrance2"
+        ],
+        "action": "Click"
+    },
+    "SceneDo_Click_Combat_Reforger_2_Assist_Button": {
+        "desc": "点击出击-特定打击-最终阻击-助战",
+        "recognition": "And",
+        "all_of": [
+            "UI_Combat_Reforger_2_Assist_Button"
+        ],
+        "action": "Click"
+    },
+    "SceneDo_Click_Combat_Reforger_2_Ranking_Button": {
+        "desc": "点击出击-特定打击-最终阻击-演习排名",
+        "recognition": "And",
+        "all_of": [
+            "UI_Combat_Reforger_2_Ranking_Button"
+        ],
+        "action": "Click"
+    },
+    "SceneDo_Click_Combat_Reforger_2_RewardInfo_Button": {
+        "desc": "点击出击-特定打击-最终阻击-奖励信息",
+        "recognition": "And",
+        "all_of": [
+            "UI_Combat_Reforger_2_RewardInfo_Button"
+        ],
+        "action": "Click"
+    },
+    "SceneDo_Click_Combat_Reforger_2_AssistHistory_Button": {
+        "desc": "点击出击-特定打击-最终阻击-助战履历",
+        "recognition": "And",
+        "all_of": [
+            "UI_Combat_Reforger_2_AssistHistory_Button"
+        ],
+        "action": "Click"
+    },
+    "SceneDo_Close_Combat_Reforger_2_Ranking": {
+        "desc": "关闭出击-特定打击-演习排名",
+        "recognition": "And",
+        "all_of": [
+            "UI_Combat_Reforger_2_Ranking",
+            "UI_Combat_Reforger_2_Modal_Close_Button"
+        ],
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": "UI_Combat_Reforger_2_Modal_Close_Button"
+            }
+        },
+        "post_delay": 1000
+    },
+    "SceneDo_Close_Combat_Reforger_2_RewardInfo": {
+        "desc": "关闭出击-特定打击-奖励信息",
+        "recognition": "And",
+        "all_of": [
+            "UI_Combat_Reforger_2_RewardInfo",
+            "UI_Combat_Reforger_2_Modal_Close_Button"
+        ],
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": "UI_Combat_Reforger_2_Modal_Close_Button"
+            }
+        },
+        "post_delay": 1000
+    },
+    "SceneDo_Close_Combat_Reforger_2_AssistHistory": {
+        "desc": "关闭出击-特定打击-助战履历",
+        "recognition": "And",
+        "all_of": [
+            "UI_Combat_Reforger_2_AssistHistory",
+            "UI_Combat_Reforger_2_Modal_Close_Button"
+        ],
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": "UI_Combat_Reforger_2_Modal_Close_Button"
+            }
+        },
+        "post_delay": 1000
     },
     "SceneDo_Combat_MaterialQuests_Swipe2begin": {
         "action": {
@@ -266,23 +359,23 @@
             }
         }
     },
-    "SceneDo_Combat_Field_last": {
+    "SceneDo_Click_Combat_Field_Last_Button": {
         "recognition": {
             "type": "And",
             "param": {
                 "all_of": [
-                    "UI_Combat_Field_last"
+                    "UI_Combat_Field_Last_Button"
                 ]
             }
         },
         "action": "Click"
     },
-    "SceneDo_Combat_Field_next": {
+    "SceneDo_Click_Combat_Field_Next_Button": {
         "recognition": {
             "type": "And",
             "param": {
                 "all_of": [
-                    "UI_Combat_Field_next"
+                    "UI_Combat_Field_Next_Button"
                 ]
             }
         },

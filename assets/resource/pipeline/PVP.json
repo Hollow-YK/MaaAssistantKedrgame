@@ -474,7 +474,7 @@
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "UI/Combat/InStage/active_greenmask.png"
+                    "UI/Combat/InStage/Active_Text_greenmask.png"
                 ],
                 "roi": [
                     350,

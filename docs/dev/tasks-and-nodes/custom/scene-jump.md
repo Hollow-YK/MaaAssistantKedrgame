@@ -75,7 +75,7 @@ Schema：`agent/custom/action/scene_jump_map.schema.json`
         "Combat": { "desc": "出击界面", "detect": "Status_In_Combat" },
         "Combat_SkillMaterial": {
             "desc": "出击-技能演练",
-            "detect": "UI_Combat_SkillMaterial_selected",
+            "detect": "UI_Combat_SkillMaterial_Tab_selected",
             "parent": "Combat" // 多父时可写成数组，如 ["Combat", "Activity_1"]
         }
     }

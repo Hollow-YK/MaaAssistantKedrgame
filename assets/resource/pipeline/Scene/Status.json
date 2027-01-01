@@ -26,17 +26,17 @@
         "desc": "处于出击界面",
         "recognition": "And",
         "all_of": [
-            "UI_Combat_MainStory",
-            "UI_Combat_MaterialQuests",
-            "UI_Combat_SkillMaterial",
-            "UI_Combat_Reforger"
+            "UI_Combat_MainStory_Tab",
+            "UI_Combat_MaterialQuests_Tab",
+            "UI_Combat_SkillMaterial_Tab",
+            "UI_Combat_Reforger_Tab"
         ]
     },
     "Status_In_Stage": {
         "desc": "处于战斗中",
         "recognition": "And",
         "all_of": [
-            "UI_Combat_InStage_active"
+            "UI_Combat_InStage_Active_Text"
         ]
     }
 }

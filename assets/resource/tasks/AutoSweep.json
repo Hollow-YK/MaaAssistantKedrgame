@@ -292,7 +292,7 @@
                         },
                         "AutoSweep_Stage_SkillMaterial": {
                             "all_of": [
-                                "UI_Combat_SkillMaterial_1_Stage_1"
+                                "UI_Combat_SkillMaterial_Field_1_Stage_1"
                             ]
                         }
                     },
@@ -319,7 +319,7 @@
                         },
                         "AutoSweep_Stage_SkillMaterial": {
                             "all_of": [
-                                "UI_Combat_SkillMaterial_2_Stage_1"
+                                "UI_Combat_SkillMaterial_Field_2_Stage_1"
                             ]
                         }
                     },
@@ -570,7 +570,7 @@
                     "pipeline_override": {
                         "AutoSweep_Stage_SkillMaterial": {
                             "all_of": [
-                                "UI_Combat_SkillMaterial_1_Stage_1"
+                                "UI_Combat_SkillMaterial_Field_1_Stage_1"
                             ]
                         }
                     }
@@ -580,7 +580,7 @@
                     "pipeline_override": {
                         "AutoSweep_Stage_SkillMaterial": {
                             "all_of": [
-                                "UI_Combat_SkillMaterial_1_Stage_2"
+                                "UI_Combat_SkillMaterial_Field_1_Stage_2"
                             ]
                         }
                     }
@@ -590,7 +590,7 @@
                     "pipeline_override": {
                         "AutoSweep_Stage_SkillMaterial": {
                             "all_of": [
-                                "UI_Combat_SkillMaterial_1_Stage_3"
+                                "UI_Combat_SkillMaterial_Field_1_Stage_3"
                             ]
                         }
                     }
@@ -608,7 +608,7 @@
                     "pipeline_override": {
                         "AutoSweep_Stage_SkillMaterial": {
                             "all_of": [
-                                "UI_Combat_SkillMaterial_2_Stage_1"
+                                "UI_Combat_SkillMaterial_Field_2_Stage_1"
                             ]
                         }
                     }
@@ -618,7 +618,7 @@
                     "pipeline_override": {
                         "AutoSweep_Stage_SkillMaterial": {
                             "all_of": [
-                                "UI_Combat_SkillMaterial_2_Stage_2"
+                                "UI_Combat_SkillMaterial_Field_2_Stage_2"
                             ]
                         }
                     }
@@ -628,7 +628,7 @@
                     "pipeline_override": {
                         "AutoSweep_Stage_SkillMaterial": {
                             "all_of": [
-                                "UI_Combat_SkillMaterial_2_Stage_3"
+                                "UI_Combat_SkillMaterial_Field_2_Stage_3"
                             ]
                         }
                     }

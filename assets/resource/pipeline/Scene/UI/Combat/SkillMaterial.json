@@ -1,5 +1,5 @@
 {
-    "UI_Combat_SkillMaterial_1": {
+    "UI_Combat_SkillMaterial_Entrance1": {
         "desc": "出击界面-技能演练-基础技能演练",
         "recognition": {
             "type": "OCR",
@@ -16,7 +16,7 @@
             }
         }
     },
-    "UI_Combat_SkillMaterial_2": {
+    "UI_Combat_SkillMaterial_Entrance2": {
         "desc": "出击界面-技能演练-专业技能演练",
         "recognition": {
             "type": "OCR",
@@ -67,7 +67,7 @@
             }
         }
     },
-    "UI_Combat_SkillMaterial_1_Stage_1": {
+    "UI_Combat_SkillMaterial_Field_1_Stage_1": {
         "desc": "出击界面-技能演练-基础技能演练-基础训练1",
         "recognition": {
             "type": "OCR",
@@ -84,7 +84,7 @@
             }
         }
     },
-    "UI_Combat_SkillMaterial_1_Stage_2": {
+    "UI_Combat_SkillMaterial_Field_1_Stage_2": {
         "desc": "出击界面-技能演练-基础技能演练-基础训练2",
         "recognition": {
             "type": "OCR",
@@ -101,7 +101,7 @@
             }
         }
     },
-    "UI_Combat_SkillMaterial_1_Stage_3": {
+    "UI_Combat_SkillMaterial_Field_1_Stage_3": {
         "desc": "出击界面-技能演练-基础技能演练-基础训练3",
         "recognition": {
             "type": "OCR",
@@ -118,7 +118,7 @@
             }
         }
     },
-    "UI_Combat_SkillMaterial_2_Stage_1": {
+    "UI_Combat_SkillMaterial_Field_2_Stage_1": {
         "desc": "出击界面-技能演练-专业技能演练-专业训练1",
         "recognition": {
             "type": "OCR",
@@ -135,7 +135,7 @@
             }
         }
     },
-    "UI_Combat_SkillMaterial_2_Stage_2": {
+    "UI_Combat_SkillMaterial_Field_2_Stage_2": {
         "desc": "出击界面-技能演练-专业技能演练-专业训练2",
         "recognition": {
             "type": "OCR",
@@ -152,7 +152,7 @@
             }
         }
     },
-    "UI_Combat_SkillMaterial_2_Stage_3": {
+    "UI_Combat_SkillMaterial_Field_2_Stage_3": {
         "desc": "出击界面-技能演练-专业技能演练-专业训练3",
         "recognition": {
             "type": "OCR",

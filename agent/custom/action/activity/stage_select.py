@@ -121,14 +121,14 @@ class ActivityStageSelect(CustomAction):
                         print(
                             f"[Activity_Stage_Select] 进入的关卡与目标 {stage} 不符，关闭详情重新寻找"
                         )
-                        self._click_node(context, "UI_Combat_StageDetails_Close")
+                        self._click_node(context, "UI_Combat_StageDetails_Close_Button")
                         return None
                     # 校验失败（未识别到关卡名）→ 判断是否在关卡详情：在则退出，否则视为已在地图，重新寻找
                     print(
                         f"[Activity_Stage_Select] 未识别到关卡名，处理关卡详情状态后重新寻找 {stage}"
                     )
                     if self._on_stage_detail(context):
-                        self._click_node(context, "UI_Combat_StageDetails_Close")
+                        self._click_node(context, "UI_Combat_StageDetails_Close_Button")
                     return None
             return None
 
@@ -305,9 +305,9 @@ class ActivityStageSelect(CustomAction):
         return False
 
     def _on_stage_detail(self, context: Context) -> bool:
-        """通过 UI_Combat_StageDetails_Close 是否命中判断是否在关卡详情页"""
+        """通过 UI_Combat_StageDetails_Close_Button 是否命中判断是否在关卡详情页"""
         image = self._screencap(context)
-        detail = context.run_recognition("UI_Combat_StageDetails_Close", image)
+        detail = context.run_recognition("UI_Combat_StageDetails_Close_Button", image)
         return bool(detail and detail.hit)
 
     def _click_node(

@@ -1,5 +1,5 @@
 {
-    "UI_Combat_MainStory": {
+    "UI_Combat_MainStory_Tab": {
         "desc": "出击界面-主线任务",
         "recognition": {
             "type": "OCR",
@@ -17,23 +17,23 @@
             }
         }
     },
-    "UI_Combat_MainStory_selected": {
+    "UI_Combat_MainStory_Tab_selected": {
         "desc": "出击界面-主线任务(选中)",
         "recognition": "And",
         "all_of": [
-            "UI_Combat_MainStory",
-            "UI_Combat_MainStory_selected_check"
+            "UI_Combat_MainStory_Tab",
+            "UI_Combat_MainStory_Tab_selected_check"
         ]
     },
-    "UI_Combat_MainStory_unselected": {
+    "UI_Combat_MainStory_Tab_unselected": {
         "desc": "出击界面-主线任务(未选中)",
         "recognition": "And",
         "all_of": [
-            "UI_Combat_MainStory",
-            "UI_Combat_MainStory_unselected_check"
+            "UI_Combat_MainStory_Tab",
+            "UI_Combat_MainStory_Tab_unselected_check"
         ]
     },
-    "UI_Combat_MainStory_redpoint": {
+    "UI_Combat_MainStory_Tab_redpoint": {
         "desc": "出击界面-主线任务(红点)",
         "recognition": {
             "type": "ColorMatch",
@@ -59,7 +59,7 @@
             }
         }
     },
-    "UI_Combat_MainStory_selected_check": {
+    "UI_Combat_MainStory_Tab_selected_check": {
         "desc": "出击界面-主线任务(选中)",
         "recognition": {
             "type": "ColorMatch",
@@ -85,7 +85,7 @@
             }
         }
     },
-    "UI_Combat_MainStory_unselected_check": {
+    "UI_Combat_MainStory_Tab_unselected_check": {
         "desc": "出击界面-主线任务(未选中)",
         "recognition": "Or",
         "any_of": [
@@ -112,10 +112,10 @@
                     ]
                 }
             },
-            "UI_Combat_Reforger_selected"
+            "UI_Combat_Reforger_Tab_selected"
         ]
     },
-    "UI_Combat_MaterialQuests": {
+    "UI_Combat_MaterialQuests_Tab": {
         "desc": "出击界面-资源收集",
         "recognition": {
             "type": "OCR",
@@ -133,23 +133,23 @@
             }
         }
     },
-    "UI_Combat_MaterialQuests_selected": {
+    "UI_Combat_MaterialQuests_Tab_selected": {
         "desc": "出击界面-资源收集(选中)",
         "recognition": "And",
         "all_of": [
-            "UI_Combat_MaterialQuests",
-            "UI_Combat_MaterialQuests_selected_check"
+            "UI_Combat_MaterialQuests_Tab",
+            "UI_Combat_MaterialQuests_Tab_selected_check"
         ]
     },
-    "UI_Combat_MaterialQuests_unselected": {
+    "UI_Combat_MaterialQuests_Tab_unselected": {
         "desc": "出击界面-资源收集(未选中)",
         "recognition": "And",
         "all_of": [
-            "UI_Combat_MaterialQuests",
-            "UI_Combat_MaterialQuests_unselected_check"
+            "UI_Combat_MaterialQuests_Tab",
+            "UI_Combat_MaterialQuests_Tab_unselected_check"
         ]
     },
-    "UI_Combat_MaterialQuests_redpoint": {
+    "UI_Combat_MaterialQuests_Tab_redpoint": {
         "desc": "出击界面-资源收集(红点)",
         "recognition": {
             "type": "ColorMatch",
@@ -175,7 +175,7 @@
             }
         }
     },
-    "UI_Combat_MaterialQuests_selected_check": {
+    "UI_Combat_MaterialQuests_Tab_selected_check": {
         "desc": "出击界面-资源收集(选中)",
         "recognition": {
             "type": "ColorMatch",
@@ -201,7 +201,7 @@
             }
         }
     },
-    "UI_Combat_MaterialQuests_unselected_check": {
+    "UI_Combat_MaterialQuests_Tab_unselected_check": {
         "desc": "出击界面-资源收集(未选中)",
         "recognition": "Or",
         "any_of": [
@@ -228,10 +228,10 @@
                     ]
                 }
             },
-            "UI_Combat_Reforger_selected"
+            "UI_Combat_Reforger_Tab_selected"
         ]
     },
-    "UI_Combat_SkillMaterial": {
+    "UI_Combat_SkillMaterial_Tab": {
         "desc": "出击界面-技能演练",
         "recognition": {
             "type": "OCR",
@@ -249,23 +249,23 @@
             }
         }
     },
-    "UI_Combat_SkillMaterial_selected": {
+    "UI_Combat_SkillMaterial_Tab_selected": {
         "desc": "出击界面-技能演练(选中)",
         "recognition": "And",
         "all_of": [
-            "UI_Combat_SkillMaterial",
-            "UI_Combat_SkillMaterial_selected_check"
+            "UI_Combat_SkillMaterial_Tab",
+            "UI_Combat_SkillMaterial_Tab_selected_check"
         ]
     },
-    "UI_Combat_SkillMaterial_unselected": {
+    "UI_Combat_SkillMaterial_Tab_unselected": {
         "desc": "出击界面-技能演练(未选中)",
         "recognition": "And",
         "all_of": [
-            "UI_Combat_SkillMaterial",
-            "UI_Combat_SkillMaterial_unselected_check"
+            "UI_Combat_SkillMaterial_Tab",
+            "UI_Combat_SkillMaterial_Tab_unselected_check"
         ]
     },
-    "UI_Combat_SkillMaterial_redpoint": {
+    "UI_Combat_SkillMaterial_Tab_redpoint": {
         "desc": "出击界面-技能演练(红点)",
         "recognition": {
             "type": "ColorMatch",
@@ -291,7 +291,7 @@
             }
         }
     },
-    "UI_Combat_SkillMaterial_selected_check": {
+    "UI_Combat_SkillMaterial_Tab_selected_check": {
         "desc": "出击界面-技能演练(选中)",
         "recognition": {
             "type": "ColorMatch",
@@ -317,7 +317,7 @@
             }
         }
     },
-    "UI_Combat_SkillMaterial_unselected_check": {
+    "UI_Combat_SkillMaterial_Tab_unselected_check": {
         "desc": "出击界面-技能演练(未选中)",
         "recognition": "Or",
         "any_of": [
@@ -344,10 +344,10 @@
                     ]
                 }
             },
-            "UI_Combat_Reforger_selected"
+            "UI_Combat_Reforger_Tab_selected"
         ]
     },
-    "UI_Combat_Reforger": {
+    "UI_Combat_Reforger_Tab": {
         "desc": "出击界面-特定打击",
         "recognition": {
             "type": "OCR",
@@ -365,13 +365,13 @@
             }
         }
     },
-    "UI_Combat_Reforger_selected": {
+    "UI_Combat_Reforger_Tab_selected": {
         "desc": "出击界面-特定打击(选中)",
         "recognition": {
             "type": "TemplateMatch",
             "param": {
                 "template": [
-                    "UI/Combat/reforger.png" // [847,663,35,25]
+                    "UI/Combat/Reforger/Tab_selected.png" // [847,663,35,25]
                 ],
                 "roi": [
                     842,
@@ -382,15 +382,15 @@
             }
         }
     },
-    "UI_Combat_Reforger_unselected": {
+    "UI_Combat_Reforger_Tab_unselected": {
         "desc": "出击界面-特定打击(未选中)",
         "recognition": "And",
         "all_of": [
-            "UI_Combat_Reforger",
-            "UI_Combat_Reforger_unselected_check"
+            "UI_Combat_Reforger_Tab",
+            "UI_Combat_Reforger_Tab_unselected_check"
         ]
     },
-    "UI_Combat_Reforger_redpoint": {
+    "UI_Combat_Reforger_Tab_redpoint": {
         "desc": "出击界面-特定打击(红点)",
         "recognition": {
             "type": "ColorMatch",
@@ -416,7 +416,7 @@
             }
         }
     },
-    "UI_Combat_Reforger_unselected_check": {
+    "UI_Combat_Reforger_Tab_unselected_check": {
         "desc": "出击界面-特定打击(未选中)",
         "recognition": {
             "type": "ColorMatch",
@@ -442,7 +442,7 @@
             }
         }
     },
-    "UI_Combat_Field_last": {
+    "UI_Combat_Field_Last_Button": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -458,7 +458,7 @@
             }
         }
     },
-    "UI_Combat_Field_next": {
+    "UI_Combat_Field_Next_Button": {
         "recognition": {
             "type": "OCR",
             "param": {
